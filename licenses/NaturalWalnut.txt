@@ -1,0 +1,9 @@
+Natural Walnut Veneer — Jenelle van Heerden / Poly Haven (CC0 1.0)
+https://polyhaven.com/a/natural_walnut_veneer
+https://polyhaven.com/license
+https://creativecommons.org/publicdomain/zero/1.0/
+
+rail/walnut.webp: 1K sRGB diffuse, converted to WebP.
+rail/walnut-surface.webp: linear packed height (R/B, enhanced with wood pores) and roughness (G).
+Source 1K JPG MD5: Diffuse b9dd8a10990c388322b2b2ca15824b8a,
+Rough d88bc3c533ed61d6737ad75454c9b61f, Displacement 9d13571f2a34d5fb76ec427bca3c7194.
