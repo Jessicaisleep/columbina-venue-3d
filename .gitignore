@@ -1,0 +1,16 @@
+node_modules/
+.vite/
+dist/
+public/
+src/assets/
+/build/flightMesh.json
+*.tsbuildinfo
+*.log
+*.zip*
+.env*
+/assets-v22.json
+/部署说明.md
+/verify-assets.mjs
+*.orig
+*.bak
+*.t6bak

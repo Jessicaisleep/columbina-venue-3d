@@ -1,0 +1,16 @@
+哥伦比娅生日会 · 3D 会场 | 素材与署名
+
+本项目仅代码开源。角色、模型、动作、贴图、插画、合影、字体、音乐、音效等素材均不在本项目代码开源许可范围内。素材权利归各自权利人所有。公开展示不授予下载后另行分发、改作或商用的许可。原素材另有许可的，按各自条款使用。
+
+本项目为非官方、非商业同人作品。
+原作《原神》与角色等相关素材 © 米哈游 / HoYoverse。
+三月女神模型 · miHoYo / 玉花了了，来源 仙渺见花
+提瓦特星球 · 白令令
+月夜花海 V4 · 白枝Siraeda，遵守原配布条件，非商业使用
+至东列车 · miHoYo / paierer，详见 rail/train-credit.txt
+轨道 · Kenney
+Wedding Cake · Don Carson / Poly Pizza，CC BY 3.0，详见 venue/props/CREDITS-wedding-cake.md
+部分自然素材 · Poly Haven
+其他组件许可见 licenses/、basis/README.md 和各素材随附声明。
+代码基于 MomentChan 的 False Earth，保留 MIT 许可与原始声明。
+项目与反馈 https://github.com/Jessicaisleep/columbina-venue-3d
