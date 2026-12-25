@@ -1,0 +1,2455 @@
+{
+ "source": "公用区/素材/道具/会场重建源/xsj_pack（构建期由 _tools/venue-assets.py 挑选）",
+ "unit": 0.1,
+ "params": {
+  "groundDisc": "#8f3c1a",
+  "fogColor": "#81d5d5",
+  "skyStops": [
+   "#52aab5",
+   "#82d8da",
+   "#b8f2ee",
+   "#c4f7f0"
+  ],
+  "courtClearR": 9.5,
+  "carpet": [
+   {
+    "mat": "Area_Yq_Grass_XSJ_Yueshali_02_Lod1",
+    "obj": "Area_Yq_Grass_XSJ_Yueshali_02_Lod1.obj",
+    "color": "#a8441c",
+    "N": 60000,
+    "sMin": 3.52,
+    "sMax": 6,
+    "rMin": 0.03,
+    "rMax": 1,
+    "key": "grassCarpet",
+    "short": false,
+    "blade": {
+     "seg": 6,
+     "w": 0.2,
+     "curve": 0.22
+    }
+   },
+   {
+    "mat": "Area_Yq_Grass_XSJ_Qiuhua_03_Lod0",
+    "obj": "Area_Yq_Grass_XSJ_Qiuhua_03_Lod0.obj",
+    "color": "#8f8a44",
+    "N": 900,
+    "sMin": 1.1199999999999999,
+    "sMax": 1.92,
+    "rMin": 0.15,
+    "rMax": 0.9,
+    "key": "grass",
+    "short": false,
+    "blade": null
+   },
+   {
+    "mat": "Area_Yq_Grass_XSJ_Yueshali_02_Lod1",
+    "obj": "Area_Yq_Grass_XSJ_Yueshali_02_Lod1.obj",
+    "color": "#8a3a1a",
+    "N": 40000,
+    "sMin": 1.75,
+    "sMax": 3.1,
+    "rMin": 0.03,
+    "rMax": 1,
+    "key": "grassCarpet2",
+    "short": true,
+    "blade": {
+     "seg": 6,
+     "w": 0.2,
+     "curve": 0.22
+    }
+   }
+  ]
+ },
+ "materials": {
+  "@ruin:大门石_01.png": {
+   "ai": "大门石_01.png",
+   "alphaTest": 0.0,
+   "side": 0,
+   "nra": "大门石_01_nra.png"
+  },
+  "@ruin:柱子石_01.png": {
+   "ai": "柱子石_01.png",
+   "alphaTest": 0.0,
+   "side": 0,
+   "nra": "柱子石_01_nra.png"
+  },
+  "@ruin:祭坛石_01.png": {
+   "ai": "祭坛石_01.png",
+   "alphaTest": 0.0,
+   "side": 0,
+   "nra": "祭坛石_01_nra.png"
+  },
+  "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0": {
+   "alphaTest": 0.0,
+   "side": 0,
+   "map": "Area_Yq_Botany_XSJ_Beikemogu_01_Diffuse",
+   "color": [
+    0.9411765,
+    0.945098,
+    0.9490196,
+    1.0
+   ],
+   "nra": "Area_Yq_Botany_XSJ_Beikemogu_01_Diffuse_nra.png"
+  },
+  "Area_Yq_Rock_XSJ_Ground_L_02_Lod0_Tint": {
+   "alphaTest": 0.0,
+   "side": 0,
+   "map": "Area_Yq_Rock_XSJ_Ground_L_02_Diffuse",
+   "nra": "Area_Yq_Rock_XSJ_Ground_L_02_Diffuse_nra.png"
+  },
+  "Area_Yq_Rock_XSJ_Ground_M_01_Lod0_Tint": {
+   "alphaTest": 0.0,
+   "side": 0,
+   "map": "Area_Yq_Rock_XSJ_Ground_M_01_Diffuse",
+   "nra": "Area_Yq_Rock_XSJ_Ground_M_01_Diffuse_nra.png"
+  },
+  "Area_Yq_Stem_XSJ_Yuanzhu_01": {
+   "alphaTest": 0.0,
+   "side": 0,
+   "map": "Area_Yq_Stem_XSJ_Yuanzhu_01_Diffuse",
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "nra": "Area_Yq_Stem_XSJ_Yuanzhu_01_Diffuse_nra.png"
+  },
+  "Area_Yq_Tree_Lut_XSJ_Yuantuo_01_Leaf_Lod0": {
+   "alphaTest": 0.5,
+   "side": 2,
+   "map": "Area_Yq_Tree_XSJ_Yuantuo_02_Leaf_LSAB",
+   "nra": "Area_Yq_Tree_XSJ_Yuantuo_02_Leaf_LSAB_nra.png"
+  },
+  "Area_Yq_Tree_XSJ_Dahua_01_Bark": {
+   "alphaTest": 0.0,
+   "side": 0,
+   "map": "Area_Yq_Tree_XSJ_Dahua_01_Bark_Diffuse",
+   "color": [
+    1.1,
+    1.1,
+    1.1,
+    1.0
+   ],
+   "nra": "Area_Yq_Tree_XSJ_Dahua_01_Bark_Diffuse_nra.png"
+  },
+  "Area_Yq_Tree_XSJ_Dahua_02_Leaf_Lod0": {
+   "alphaTest": 0.5,
+   "side": 2,
+   "map": "Area_Yq_Tree_XSJ_Dahua_01_Leaf_Diffuse",
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "nra": "Area_Yq_Tree_XSJ_Dahua_01_Leaf_Diffuse_nra.png"
+  },
+  "Area_Yq_Tree_XSJ_Yuantuo_01_Bark": {
+   "alphaTest": 0.0,
+   "side": 0,
+   "map": "Area_Yq_Tree_XSJ_Yuantuo_01_Bark_Diffuse",
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "nra": "Area_Yq_Tree_XSJ_Yuantuo_01_Bark_Diffuse_nra.png"
+  }
+ },
+ "meshMaterial": {
+  "Area_Yq_Tree_XSJ_Dahua_01_Bark_Lod0.obj": "Area_Yq_Tree_XSJ_Dahua_01_Bark",
+  "Area_Yq_Tree_XSJ_Dahua_01_Leaf_Lod0.obj": "Area_Yq_Tree_XSJ_Dahua_02_Leaf_Lod0",
+  "Area_Yq_Tree_XSJ_Dahua_02_Bark_Lod0.obj": "Area_Yq_Tree_XSJ_Dahua_01_Bark",
+  "Area_Yq_Tree_XSJ_Dahua_02_Leaf_Lod0.obj": "Area_Yq_Tree_XSJ_Dahua_02_Leaf_Lod0",
+  "Area_Yq_Tree_XSJ_Dahua_04_Bark_Lod0.obj": "Area_Yq_Tree_XSJ_Dahua_01_Bark",
+  "Area_Yq_Tree_XSJ_Dahua_04_Leaf_Lod0.obj": "Area_Yq_Tree_XSJ_Dahua_02_Leaf_Lod0",
+  "Area_Yq_Tree_XSJ_Yuantuo_01_Bark_Lod0.obj": "Area_Yq_Tree_XSJ_Yuantuo_01_Bark",
+  "Area_Yq_Tree_XSJ_Yuantuo_01_Leaf_Lod0.obj": "Area_Yq_Tree_Lut_XSJ_Yuantuo_01_Leaf_Lod0",
+  "Area_Yq_Rock_XSJ_Ground_L_02_Lod0.obj": "Area_Yq_Rock_XSJ_Ground_L_02_Lod0_Tint",
+  "Area_Yq_Rock_XSJ_Ground_M_01_Lod0.obj": "Area_Yq_Rock_XSJ_Ground_M_01_Lod0_Tint",
+  "Area_Yq_Rock_XSJ_Ground_M_02_Lod0.obj": "Area_Yq_Rock_XSJ_Ground_L_02_Lod0_Tint",
+  "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0.obj": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0",
+  "Area_Yq_Stem_XSJ_Yuanzhu_01_Lod0.obj": "Area_Yq_Stem_XSJ_Yuanzhu_01",
+  "Area_Yq_Build_Common_Ruin_Pingtai_A_01_Lod0.obj": "@ruin:祭坛石_01.png",
+  "Area_Yq_Build_Common_Ruin_Jitan_C_02_Lod0.obj": "@ruin:祭坛石_01.png",
+  "Area_Yq_Build_Common_Ruin_Pillar_02A_Lod0.obj": "@ruin:柱子石_01.png",
+  "Area_Yq_Build_XSJ_POI_Ruin_Damen_B_01_Lod0.obj": "@ruin:大门石_01.png",
+  "Area_Yq_Build_XSJ_POI_Ruin_Damen_B_07_Lod0.obj": "@ruin:大门石_01.png",
+  "Area_Yq_Build_XSJ_POI_Ruin_Damen_A_02_Lod0.obj": "@ruin:大门石_01.png",
+  "Area_Yq_Build_XSJ_POI_Ruin_Damen_B_06_Lod0.obj": "@ruin:大门石_01.png"
+ },
+ "meshes": [
+  "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0.obj",
+  "Area_Yq_Build_Common_Ruin_Jitan_C_02_Lod0.obj",
+  "Area_Yq_Build_Common_Ruin_Pillar_02A_Lod0.obj",
+  "Area_Yq_Build_Common_Ruin_Pingtai_A_01_Lod0.obj",
+  "Area_Yq_Build_XSJ_POI_Ruin_Damen_A_02_Lod0.obj",
+  "Area_Yq_Build_XSJ_POI_Ruin_Damen_B_01_Lod0.obj",
+  "Area_Yq_Build_XSJ_POI_Ruin_Damen_B_06_Lod0.obj",
+  "Area_Yq_Build_XSJ_POI_Ruin_Damen_B_07_Lod0.obj",
+  "Area_Yq_Rock_XSJ_Ground_L_02_Lod0.obj",
+  "Area_Yq_Rock_XSJ_Ground_M_01_Lod0.obj",
+  "Area_Yq_Rock_XSJ_Ground_M_02_Lod0.obj",
+  "Area_Yq_Stem_XSJ_Yuanzhu_01_Lod0.obj",
+  "Area_Yq_Tree_XSJ_Dahua_01_Bark_Lod0.obj",
+  "Area_Yq_Tree_XSJ_Dahua_01_Leaf_Lod0.obj",
+  "Area_Yq_Tree_XSJ_Dahua_02_Bark_Lod0.obj",
+  "Area_Yq_Tree_XSJ_Dahua_02_Leaf_Lod0.obj",
+  "Area_Yq_Tree_XSJ_Dahua_04_Bark_Lod0.obj",
+  "Area_Yq_Tree_XSJ_Dahua_04_Leaf_Lod0.obj",
+  "Area_Yq_Tree_XSJ_Yuantuo_01_Bark_Lod0.obj",
+  "Area_Yq_Tree_XSJ_Yuantuo_01_Leaf_Lod0.obj"
+ ],
+ "jobs": [
+  {
+   "key": "tree",
+   "bark": "Area_Yq_Tree_XSJ_Dahua_01_Bark_Lod0.obj",
+   "barkMat": "Area_Yq_Tree_XSJ_Dahua_01_Bark",
+   "leaf": "Area_Yq_Tree_XSJ_Dahua_01_Leaf_Lod0.obj",
+   "leafMat": "Area_Yq_Tree_XSJ_Dahua_02_Leaf_Lod0",
+   "mat": null,
+   "pos": [
+    11.043689814292005,
+    0,
+    3.416213589005085
+   ],
+   "rot": null,
+   "scale": 0.1,
+   "leafLayers": 5,
+   "leafLayerDY": 3
+  },
+  {
+   "key": "tree",
+   "bark": "Area_Yq_Tree_XSJ_Dahua_02_Bark_Lod0.obj",
+   "barkMat": "Area_Yq_Tree_XSJ_Dahua_01_Bark",
+   "leaf": "Area_Yq_Tree_XSJ_Dahua_02_Leaf_Lod0.obj",
+   "leafMat": "Area_Yq_Tree_XSJ_Dahua_02_Leaf_Lod0",
+   "mat": null,
+   "pos": [
+    6.979746092310009,
+    0,
+    13.231959208177873
+   ],
+   "rot": null,
+   "scale": 0.1,
+   "leafLayers": 5,
+   "leafLayerDY": 3
+  },
+  {
+   "key": "tree",
+   "bark": "Area_Yq_Tree_XSJ_Dahua_04_Bark_Lod0.obj",
+   "barkMat": "Area_Yq_Tree_XSJ_Dahua_01_Bark",
+   "leaf": "Area_Yq_Tree_XSJ_Dahua_04_Leaf_Lod0.obj",
+   "leafMat": "Area_Yq_Tree_XSJ_Dahua_02_Leaf_Lod0",
+   "mat": null,
+   "pos": [
+    -5.425750994302194,
+    0,
+    17.539977940346127
+   ],
+   "rot": null,
+   "scale": 0.1,
+   "leafLayers": 5,
+   "leafLayerDY": 3
+  },
+  {
+   "key": "tree",
+   "bark": "Area_Yq_Tree_XSJ_Dahua_01_Bark_Lod0.obj",
+   "barkMat": "Area_Yq_Tree_XSJ_Dahua_01_Bark",
+   "leaf": "Area_Yq_Tree_XSJ_Dahua_01_Leaf_Lod0.obj",
+   "leafMat": "Area_Yq_Tree_XSJ_Dahua_02_Leaf_Lod0",
+   "mat": null,
+   "pos": [
+    -10.224695751773808,
+    0,
+    5.393440162239555
+   ],
+   "rot": null,
+   "scale": 0.1,
+   "leafLayers": 5,
+   "leafLayerDY": 3
+  },
+  {
+   "key": "tree",
+   "bark": "Area_Yq_Tree_XSJ_Dahua_02_Bark_Lod0.obj",
+   "barkMat": "Area_Yq_Tree_XSJ_Dahua_01_Bark",
+   "leaf": "Area_Yq_Tree_XSJ_Dahua_02_Leaf_Lod0.obj",
+   "leafMat": "Area_Yq_Tree_XSJ_Dahua_02_Leaf_Lod0",
+   "mat": null,
+   "pos": [
+    -14.29183387731907,
+    0,
+    -4.420982291653636
+   ],
+   "rot": null,
+   "scale": 0.1,
+   "leafLayers": 5,
+   "leafLayerDY": 3
+  },
+  {
+   "key": "tree",
+   "bark": "Area_Yq_Tree_XSJ_Dahua_04_Bark_Lod0.obj",
+   "barkMat": "Area_Yq_Tree_XSJ_Dahua_01_Bark",
+   "leaf": "Area_Yq_Tree_XSJ_Dahua_04_Leaf_Lod0.obj",
+   "leafMat": "Area_Yq_Tree_XSJ_Dahua_02_Leaf_Lod0",
+   "mat": null,
+   "pos": [
+    -8.56605202238047,
+    0,
+    -16.23922266458193
+   ],
+   "rot": null,
+   "scale": 0.1,
+   "leafLayers": 5,
+   "leafLayerDY": 3
+  },
+  {
+   "key": "tree",
+   "bark": "Area_Yq_Tree_XSJ_Dahua_01_Bark_Lod0.obj",
+   "barkMat": "Area_Yq_Tree_XSJ_Dahua_01_Bark",
+   "leaf": "Area_Yq_Tree_XSJ_Dahua_01_Leaf_Lod0.obj",
+   "leafMat": "Area_Yq_Tree_XSJ_Dahua_02_Leaf_Lod0",
+   "mat": null,
+   "pos": [
+    3.4162135890050815,
+    0,
+    -11.043689814292007
+   ],
+   "rot": null,
+   "scale": 0.1,
+   "leafLayers": 5,
+   "leafLayerDY": 3
+  },
+  {
+   "key": "tree",
+   "bark": "Area_Yq_Tree_XSJ_Dahua_02_Bark_Lod0.obj",
+   "barkMat": "Area_Yq_Tree_XSJ_Dahua_01_Bark",
+   "leaf": "Area_Yq_Tree_XSJ_Dahua_02_Leaf_Lod0.obj",
+   "leafMat": "Area_Yq_Tree_XSJ_Dahua_02_Leaf_Lod0",
+   "mat": null,
+   "pos": [
+    13.231959208177871,
+    0,
+    -6.979746092310014
+   ],
+   "rot": null,
+   "scale": 0.1,
+   "leafLayers": 5,
+   "leafLayerDY": 3
+  },
+  {
+   "key": "tree",
+   "bark": "Area_Yq_Tree_XSJ_Dahua_01_Bark_Lod0.obj",
+   "barkMat": "Area_Yq_Tree_XSJ_Dahua_01_Bark",
+   "leaf": "Area_Yq_Tree_XSJ_Dahua_01_Leaf_Lod0.obj",
+   "leafMat": "Area_Yq_Tree_XSJ_Dahua_02_Leaf_Lod0",
+   "mat": null,
+   "pos": [
+    -3.9143503242952282,
+    0,
+    6.696736992114708
+   ],
+   "rot": null,
+   "scale": 0.17500000000000002,
+   "leafLayers": 5,
+   "leafLayerDY": 3
+  },
+  {
+   "key": "tree",
+   "bark": "Area_Yq_Tree_XSJ_Dahua_02_Bark_Lod0.obj",
+   "barkMat": "Area_Yq_Tree_XSJ_Dahua_01_Bark",
+   "leaf": "Area_Yq_Tree_XSJ_Dahua_02_Leaf_Lod0.obj",
+   "leafMat": "Area_Yq_Tree_XSJ_Dahua_02_Leaf_Lod0",
+   "mat": null,
+   "pos": [
+    3.9142893693164114,
+    0,
+    5.9855285146639465
+   ],
+   "rot": null,
+   "scale": 0.165,
+   "leafLayers": 5,
+   "leafLayerDY": 3
+  },
+  {
+   "key": "tree",
+   "bark": "Area_Yq_Tree_XSJ_Dahua_04_Bark_Lod0.obj",
+   "barkMat": "Area_Yq_Tree_XSJ_Dahua_01_Bark",
+   "leaf": "Area_Yq_Tree_XSJ_Dahua_04_Leaf_Lod0.obj",
+   "leafMat": "Area_Yq_Tree_XSJ_Dahua_02_Leaf_Lod0",
+   "mat": null,
+   "pos": [
+    -3.244678440936948,
+    0,
+    2.5139065789008885
+   ],
+   "rot": null,
+   "scale": 0.145,
+   "leafLayers": 5,
+   "leafLayerDY": 3
+  },
+  {
+   "key": "tree",
+   "bark": "Area_Yq_Tree_XSJ_Dahua_01_Bark_Lod0.obj",
+   "barkMat": "Area_Yq_Tree_XSJ_Dahua_01_Bark",
+   "leaf": "Area_Yq_Tree_XSJ_Dahua_01_Leaf_Lod0.obj",
+   "leafMat": "Area_Yq_Tree_XSJ_Dahua_02_Leaf_Lod0",
+   "mat": null,
+   "pos": [
+    4.013721034907363,
+    0,
+    2.0438992232313407
+   ],
+   "rot": null,
+   "scale": 0.15500000000000003,
+   "leafLayers": 5,
+   "leafLayerDY": 3
+  },
+  {
+   "key": "tree",
+   "bark": "Area_Yq_Tree_XSJ_Dahua_02_Bark_Lod0.obj",
+   "barkMat": "Area_Yq_Tree_XSJ_Dahua_01_Bark",
+   "leaf": "Area_Yq_Tree_XSJ_Dahua_02_Leaf_Lod0.obj",
+   "leafMat": "Area_Yq_Tree_XSJ_Dahua_02_Leaf_Lod0",
+   "mat": null,
+   "pos": [
+    -5.901876496614108,
+    0,
+    0.9169151855512165
+   ],
+   "rot": null,
+   "scale": 0.13999999999999999,
+   "leafLayers": 5,
+   "leafLayerDY": 3
+  },
+  {
+   "key": "tree",
+   "bark": "Area_Yq_Tree_XSJ_Dahua_04_Bark_Lod0.obj",
+   "barkMat": "Area_Yq_Tree_XSJ_Dahua_01_Bark",
+   "leaf": "Area_Yq_Tree_XSJ_Dahua_04_Leaf_Lod0.obj",
+   "leafMat": "Area_Yq_Tree_XSJ_Dahua_02_Leaf_Lod0",
+   "mat": null,
+   "pos": [
+    7.22706309802318,
+    0,
+    2.1786842419587042
+   ],
+   "rot": null,
+   "scale": 0.135,
+   "leafLayers": 5,
+   "leafLayerDY": 3
+  },
+  {
+   "key": "tree",
+   "bark": "Area_Yq_Tree_XSJ_Dahua_01_Bark_Lod0.obj",
+   "barkMat": "Area_Yq_Tree_XSJ_Dahua_01_Bark",
+   "leaf": "Area_Yq_Tree_XSJ_Dahua_01_Leaf_Lod0.obj",
+   "leafMat": "Area_Yq_Tree_XSJ_Dahua_02_Leaf_Lod0",
+   "mat": null,
+   "pos": [
+    10.921946434422495,
+    0,
+    9.199428573754227
+   ],
+   "rot": null,
+   "scale": 0.095,
+   "leafLayers": 5,
+   "leafLayerDY": 3
+  },
+  {
+   "key": "tree",
+   "bark": "Area_Yq_Tree_XSJ_Dahua_02_Bark_Lod0.obj",
+   "barkMat": "Area_Yq_Tree_XSJ_Dahua_01_Bark",
+   "leaf": "Area_Yq_Tree_XSJ_Dahua_02_Leaf_Lod0.obj",
+   "leafMat": "Area_Yq_Tree_XSJ_Dahua_02_Leaf_Lod0",
+   "mat": null,
+   "pos": [
+    -17.834534958221784,
+    0,
+    0.7428747027360418
+   ],
+   "rot": null,
+   "scale": 0.10699999999999998,
+   "leafLayers": 5,
+   "leafLayerDY": 3
+  },
+  {
+   "key": "tree",
+   "bark": "Area_Yq_Tree_XSJ_Dahua_04_Bark_Lod0.obj",
+   "barkMat": "Area_Yq_Tree_XSJ_Dahua_01_Bark",
+   "leaf": "Area_Yq_Tree_XSJ_Dahua_04_Leaf_Lod0.obj",
+   "leafMat": "Area_Yq_Tree_XSJ_Dahua_02_Leaf_Lod0",
+   "mat": null,
+   "pos": [
+    15.178588185898523,
+    0,
+    -15.113797030624099
+   ],
+   "rot": null,
+   "scale": 0.119,
+   "leafLayers": 5,
+   "leafLayerDY": 3
+  },
+  {
+   "key": "tree",
+   "bark": "Area_Yq_Tree_XSJ_Dahua_01_Bark_Lod0.obj",
+   "barkMat": "Area_Yq_Tree_XSJ_Dahua_01_Bark",
+   "leaf": "Area_Yq_Tree_XSJ_Dahua_01_Leaf_Lod0.obj",
+   "leafMat": "Area_Yq_Tree_XSJ_Dahua_02_Leaf_Lod0",
+   "mat": null,
+   "pos": [
+    -1.1468221592569459,
+    0,
+    24.963671583624013
+   ],
+   "rot": null,
+   "scale": 0.131,
+   "leafLayers": 5,
+   "leafLayerDY": 3
+  },
+  {
+   "key": "tree",
+   "bark": "Area_Yq_Tree_XSJ_Dahua_02_Bark_Lod0.obj",
+   "barkMat": "Area_Yq_Tree_XSJ_Dahua_01_Bark",
+   "leaf": "Area_Yq_Tree_XSJ_Dahua_02_Leaf_Lod0.obj",
+   "leafMat": "Area_Yq_Tree_XSJ_Dahua_02_Leaf_Lod0",
+   "mat": null,
+   "pos": [
+    -18.30524720185323,
+    0,
+    -21.92239779036601
+   ],
+   "rot": null,
+   "scale": 0.095,
+   "leafLayers": 5,
+   "leafLayerDY": 3
+  },
+  {
+   "key": "tree",
+   "bark": "Area_Yq_Tree_XSJ_Dahua_04_Bark_Lod0.obj",
+   "barkMat": "Area_Yq_Tree_XSJ_Dahua_01_Bark",
+   "leaf": "Area_Yq_Tree_XSJ_Dahua_04_Leaf_Lod0.obj",
+   "leafMat": "Area_Yq_Tree_XSJ_Dahua_02_Leaf_Lod0",
+   "mat": null,
+   "pos": [
+    31.844348324380377,
+    0,
+    4.274854359569779
+   ],
+   "rot": null,
+   "scale": 0.10699999999999998,
+   "leafLayers": 5,
+   "leafLayerDY": 3
+  },
+  {
+   "key": "tree",
+   "bark": "Area_Yq_Tree_XSJ_Dahua_01_Bark_Lod0.obj",
+   "barkMat": "Area_Yq_Tree_XSJ_Dahua_01_Bark",
+   "leaf": "Area_Yq_Tree_XSJ_Dahua_01_Leaf_Lod0.obj",
+   "leafMat": "Area_Yq_Tree_XSJ_Dahua_02_Leaf_Lod0",
+   "mat": null,
+   "pos": [
+    -11.719399915067783,
+    0,
+    8.159293206565703
+   ],
+   "rot": null,
+   "scale": 0.119,
+   "leafLayers": 5,
+   "leafLayerDY": 3
+  },
+  {
+   "key": "tree",
+   "bark": "Area_Yq_Tree_XSJ_Dahua_02_Bark_Lod0.obj",
+   "barkMat": "Area_Yq_Tree_XSJ_Dahua_01_Bark",
+   "leaf": "Area_Yq_Tree_XSJ_Dahua_02_Leaf_Lod0.obj",
+   "leafMat": "Area_Yq_Tree_XSJ_Dahua_02_Leaf_Lod0",
+   "mat": null,
+   "pos": [
+    3.9124927466295505,
+    0,
+    -17.415938117355932
+   ],
+   "rot": null,
+   "scale": 0.131,
+   "leafLayers": 5,
+   "leafLayerDY": 3
+  },
+  {
+   "key": "tree",
+   "bark": "Area_Yq_Tree_XSJ_Dahua_04_Bark_Lod0.obj",
+   "barkMat": "Area_Yq_Tree_XSJ_Dahua_01_Bark",
+   "leaf": "Area_Yq_Tree_XSJ_Dahua_04_Leaf_Lod0.obj",
+   "leafMat": "Area_Yq_Tree_XSJ_Dahua_02_Leaf_Lod0",
+   "mat": null,
+   "pos": [
+    10.655220400762126,
+    0,
+    18.581783504582724
+   ],
+   "rot": null,
+   "scale": 0.095,
+   "leafLayers": 5,
+   "leafLayerDY": 3
+  },
+  {
+   "key": "tree",
+   "bark": "Area_Yq_Tree_XSJ_Dahua_01_Bark_Lod0.obj",
+   "barkMat": "Area_Yq_Tree_XSJ_Dahua_01_Bark",
+   "leaf": "Area_Yq_Tree_XSJ_Dahua_01_Leaf_Lod0.obj",
+   "leafMat": "Area_Yq_Tree_XSJ_Dahua_02_Leaf_Lod0",
+   "mat": null,
+   "pos": [
+    -23.81008444988413,
+    0,
+    -7.588147236933785
+   ],
+   "rot": null,
+   "scale": 0.10699999999999998,
+   "leafLayers": 5,
+   "leafLayerDY": 3
+  },
+  {
+   "key": "tree",
+   "bark": "Area_Yq_Tree_XSJ_Dahua_02_Bark_Lod0.obj",
+   "barkMat": "Area_Yq_Tree_XSJ_Dahua_01_Bark",
+   "leaf": "Area_Yq_Tree_XSJ_Dahua_02_Leaf_Lod0.obj",
+   "leafMat": "Area_Yq_Tree_XSJ_Dahua_02_Leaf_Lod0",
+   "mat": null,
+   "pos": [
+    25.922894466620154,
+    0,
+    -11.986540054263953
+   ],
+   "rot": null,
+   "scale": 0.119,
+   "leafLayers": 5,
+   "leafLayerDY": 3
+  },
+  {
+   "key": "tree",
+   "bark": "Area_Yq_Tree_XSJ_Dahua_04_Bark_Lod0.obj",
+   "barkMat": "Area_Yq_Tree_XSJ_Dahua_01_Bark",
+   "leaf": "Area_Yq_Tree_XSJ_Dahua_04_Leaf_Lod0.obj",
+   "leafMat": "Area_Yq_Tree_XSJ_Dahua_02_Leaf_Lod0",
+   "mat": null,
+   "pos": [
+    -12.395180348779,
+    0,
+    29.642813701152647
+   ],
+   "rot": null,
+   "scale": 0.131,
+   "leafLayers": 5,
+   "leafLayerDY": 3
+  },
+  {
+   "key": "tree",
+   "bark": "Area_Yq_Tree_XSJ_Dahua_01_Bark_Lod0.obj",
+   "barkMat": "Area_Yq_Tree_XSJ_Dahua_01_Bark",
+   "leaf": "Area_Yq_Tree_XSJ_Dahua_01_Leaf_Lod0.obj",
+   "leafMat": "Area_Yq_Tree_XSJ_Dahua_02_Leaf_Lod0",
+   "mat": null,
+   "pos": [
+    -4.837164296528006,
+    0,
+    -13.435782134598444
+   ],
+   "rot": null,
+   "scale": 0.095,
+   "leafLayers": 5,
+   "leafLayerDY": 3
+  },
+  {
+   "key": "tree",
+   "bark": "Area_Yq_Tree_XSJ_Dahua_02_Bark_Lod0.obj",
+   "barkMat": "Area_Yq_Tree_XSJ_Dahua_01_Bark",
+   "leaf": "Area_Yq_Tree_XSJ_Dahua_02_Leaf_Lod0.obj",
+   "leafMat": "Area_Yq_Tree_XSJ_Dahua_02_Leaf_Lod0",
+   "mat": null,
+   "pos": [
+    15.8031454543339,
+    0,
+    8.299583950365578
+   ],
+   "rot": null,
+   "scale": 0.10699999999999998,
+   "leafLayers": 5,
+   "leafLayerDY": 3
+  },
+  {
+   "key": "tree",
+   "bark": "Area_Yq_Tree_XSJ_Dahua_04_Bark_Lod0.obj",
+   "barkMat": "Area_Yq_Tree_XSJ_Dahua_01_Bark",
+   "leaf": "Area_Yq_Tree_XSJ_Dahua_04_Leaf_Lod0.obj",
+   "leafMat": "Area_Yq_Tree_XSJ_Dahua_02_Leaf_Lod0",
+   "mat": null,
+   "pos": [
+    -20.710841990679732,
+    0,
+    5.46602451852324
+   ],
+   "rot": null,
+   "scale": 0.119,
+   "leafLayers": 5,
+   "leafLayerDY": 3
+  },
+  {
+   "key": "tree",
+   "bark": "Area_Yq_Tree_XSJ_Dahua_01_Bark_Lod0.obj",
+   "barkMat": "Area_Yq_Tree_XSJ_Dahua_01_Bark",
+   "leaf": "Area_Yq_Tree_XSJ_Dahua_01_Leaf_Lod0.obj",
+   "leafMat": "Area_Yq_Tree_XSJ_Dahua_02_Leaf_Lod0",
+   "mat": null,
+   "pos": [
+    13.50915961786193,
+    0,
+    -21.02386040714522
+   ],
+   "rot": null,
+   "scale": 0.131,
+   "leafLayers": 5,
+   "leafLayerDY": 3
+  },
+  {
+   "key": "tree",
+   "bark": "Area_Yq_Tree_XSJ_Dahua_02_Bark_Lod0.obj",
+   "barkMat": "Area_Yq_Tree_XSJ_Dahua_01_Bark",
+   "leaf": "Area_Yq_Tree_XSJ_Dahua_02_Leaf_Lod0.obj",
+   "leafMat": "Area_Yq_Tree_XSJ_Dahua_02_Leaf_Lod0",
+   "mat": null,
+   "pos": [
+    4.845926216466173,
+    0,
+    28.14588067736673
+   ],
+   "rot": null,
+   "scale": 0.095,
+   "leafLayers": 5,
+   "leafLayerDY": 3
+  },
+  {
+   "key": "tree",
+   "bark": "Area_Yq_Tree_XSJ_Dahua_04_Bark_Lod0.obj",
+   "barkMat": "Area_Yq_Tree_XSJ_Dahua_01_Bark",
+   "leaf": "Area_Yq_Tree_XSJ_Dahua_04_Leaf_Lod0.obj",
+   "leafMat": "Area_Yq_Tree_XSJ_Dahua_02_Leaf_Lod0",
+   "mat": null,
+   "pos": [
+    -25.40869696604922,
+    0,
+    -19.6655795360188
+   ],
+   "rot": null,
+   "scale": 0.10699999999999998,
+   "leafLayers": 5,
+   "leafLayerDY": 3
+  },
+  {
+   "key": "bush",
+   "bark": "Area_Yq_Tree_XSJ_Yuantuo_01_Bark_Lod0.obj",
+   "barkMat": "Area_Yq_Tree_XSJ_Yuantuo_01_Bark",
+   "leaf": "Area_Yq_Tree_XSJ_Yuantuo_01_Leaf_Lod0.obj",
+   "leafMat": "Area_Yq_Tree_Lut_XSJ_Yuantuo_01_Leaf_Lod0",
+   "mat": null,
+   "pos": [
+    -5.9494319938582585,
+    0,
+    -8.65183558272207
+   ],
+   "rot": null,
+   "scale": 0.19,
+   "leafLayers": 5,
+   "leafLayerDY": 2.2
+  },
+  {
+   "key": "bush",
+   "bark": "Area_Yq_Tree_XSJ_Yuantuo_01_Bark_Lod0.obj",
+   "barkMat": "Area_Yq_Tree_XSJ_Yuantuo_01_Bark",
+   "leaf": "Area_Yq_Tree_XSJ_Yuantuo_01_Leaf_Lod0.obj",
+   "leafMat": "Area_Yq_Tree_Lut_XSJ_Yuantuo_01_Leaf_Lod0",
+   "mat": null,
+   "pos": [
+    5.626691534050324,
+    0,
+    -8.266821782320363
+   ],
+   "rot": null,
+   "scale": 0.17,
+   "leafLayers": 5,
+   "leafLayerDY": 2.2
+  },
+  {
+   "key": "bush",
+   "bark": "Area_Yq_Tree_XSJ_Yuantuo_01_Bark_Lod0.obj",
+   "barkMat": "Area_Yq_Tree_XSJ_Yuantuo_01_Bark",
+   "leaf": "Area_Yq_Tree_XSJ_Yuantuo_01_Leaf_Lod0.obj",
+   "leafMat": "Area_Yq_Tree_Lut_XSJ_Yuantuo_01_Leaf_Lod0",
+   "mat": null,
+   "pos": [
+    -8.030596032963615,
+    0,
+    -4.063191769452809
+   ],
+   "rot": null,
+   "scale": 0.16000000000000003,
+   "leafLayers": 5,
+   "leafLayerDY": 2.2
+  },
+  {
+   "key": "bush",
+   "bark": "Area_Yq_Tree_XSJ_Yuantuo_01_Bark_Lod0.obj",
+   "barkMat": "Area_Yq_Tree_XSJ_Yuantuo_01_Bark",
+   "leaf": "Area_Yq_Tree_XSJ_Yuantuo_01_Leaf_Lod0.obj",
+   "leafMat": "Area_Yq_Tree_Lut_XSJ_Yuantuo_01_Leaf_Lod0",
+   "mat": null,
+   "pos": [
+    8.456151264105019,
+    0,
+    -4.329377068190652
+   ],
+   "rot": null,
+   "scale": 0.16000000000000003,
+   "leafLayers": 5,
+   "leafLayerDY": 2.2
+  },
+  {
+   "key": "bush",
+   "bark": "Area_Yq_Tree_XSJ_Yuantuo_01_Bark_Lod0.obj",
+   "barkMat": "Area_Yq_Tree_XSJ_Yuantuo_01_Bark",
+   "leaf": "Area_Yq_Tree_XSJ_Yuantuo_01_Leaf_Lod0.obj",
+   "leafMat": "Area_Yq_Tree_Lut_XSJ_Yuantuo_01_Leaf_Lod0",
+   "mat": null,
+   "pos": [
+    -11.849757238906378,
+    0,
+    -1.8929483297189784
+   ],
+   "rot": null,
+   "scale": 0.15000000000000002,
+   "leafLayers": 5,
+   "leafLayerDY": 2.2
+  },
+  {
+   "key": "rock",
+   "bark": "Area_Yq_Rock_XSJ_Ground_L_02_Lod0.obj",
+   "barkMat": "Area_Yq_Rock_XSJ_Ground_L_02_Lod0_Tint",
+   "leaf": null,
+   "leafMat": null,
+   "mat": null,
+   "pos": [
+    9.36166837236214,
+    0,
+    7.885224491789338
+   ],
+   "rot": null,
+   "scale": 0.08000000000000002,
+   "leafLayers": 0,
+   "leafLayerDY": 0
+  },
+  {
+   "key": "rock",
+   "bark": "Area_Yq_Rock_XSJ_Ground_M_01_Lod0.obj",
+   "barkMat": "Area_Yq_Rock_XSJ_Ground_M_01_Lod0_Tint",
+   "leaf": null,
+   "leafMat": null,
+   "mat": null,
+   "pos": [
+    7.659209966292645,
+    0,
+    17.059498899212823
+   ],
+   "rot": null,
+   "scale": 0.10500000000000001,
+   "leafLayers": 0,
+   "leafLayerDY": 0
+  },
+  {
+   "key": "rock",
+   "bark": "Area_Yq_Rock_XSJ_Ground_L_02_Lod0.obj",
+   "barkMat": "Area_Yq_Rock_XSJ_Ground_L_02_Lod0_Tint",
+   "leaf": null,
+   "leafMat": null,
+   "mat": null,
+   "pos": [
+    -0.6742468795518001,
+    0,
+    25.15096402020039
+   ],
+   "rot": null,
+   "scale": 0.13,
+   "leafLayers": 0,
+   "leafLayerDY": 0
+  },
+  {
+   "key": "rock",
+   "bark": "Area_Yq_Rock_XSJ_Ground_M_01_Lod0.obj",
+   "barkMat": "Area_Yq_Rock_XSJ_Ground_M_01_Lod0_Tint",
+   "leaf": null,
+   "leafMat": null,
+   "mat": null,
+   "pos": [
+    -5.6043582612578495,
+    0,
+    10.881579319173799
+   ],
+   "rot": null,
+   "scale": 0.08000000000000002,
+   "leafLayers": 0,
+   "leafLayerDY": 0
+  },
+  {
+   "key": "rock",
+   "bark": "Area_Yq_Rock_XSJ_Ground_L_02_Lod0.obj",
+   "barkMat": "Area_Yq_Rock_XSJ_Ground_L_02_Lod0_Tint",
+   "leaf": null,
+   "leafMat": null,
+   "mat": null,
+   "pos": [
+    -14.927447089610727,
+    0,
+    11.263273209279456
+   ],
+   "rot": null,
+   "scale": 0.10500000000000001,
+   "leafLayers": 0,
+   "leafLayerDY": 0
+  },
+  {
+   "key": "rock",
+   "bark": "Area_Yq_Rock_XSJ_Ground_M_01_Lod0.obj",
+   "barkMat": "Area_Yq_Rock_XSJ_Ground_M_01_Lod0_Tint",
+   "leaf": null,
+   "leafMat": null,
+   "mat": null,
+   "pos": [
+    -24.67041088692913,
+    0,
+    4.939273901100101
+   ],
+   "rot": null,
+   "scale": 0.13,
+   "leafLayers": 0,
+   "leafLayerDY": 0
+  },
+  {
+   "key": "rock",
+   "bark": "Area_Yq_Rock_XSJ_Ground_L_02_Lod0.obj",
+   "barkMat": "Area_Yq_Rock_XSJ_Ground_L_02_Lod0_Tint",
+   "leaf": null,
+   "leafMat": null,
+   "mat": null,
+   "pos": [
+    -11.855842441403905,
+    0,
+    -3.0424661057448006
+   ],
+   "rot": null,
+   "scale": 0.08000000000000002,
+   "leafLayers": 0,
+   "leafLayerDY": 0
+  },
+  {
+   "key": "rock",
+   "bark": "Area_Yq_Rock_XSJ_Ground_M_01_Lod0.obj",
+   "barkMat": "Area_Yq_Rock_XSJ_Ground_M_01_Lod0_Tint",
+   "leaf": null,
+   "leafMat": null,
+   "mat": null,
+   "pos": [
+    -14.302548902219934,
+    0,
+    -12.046870751344827
+   ],
+   "rot": null,
+   "scale": 0.10500000000000001,
+   "leafLayers": 0,
+   "leafLayerDY": 0
+  },
+  {
+   "key": "rock",
+   "bark": "Area_Yq_Rock_XSJ_Ground_L_02_Lod0.obj",
+   "barkMat": "Area_Yq_Rock_XSJ_Ground_L_02_Lod0_Tint",
+   "leaf": null,
+   "leafMat": null,
+   "mat": null,
+   "pos": [
+    -10.30511886373919,
+    0,
+    -22.952780337122704
+   ],
+   "rot": null,
+   "scale": 0.13,
+   "leafLayers": 0,
+   "leafLayerDY": 0
+  },
+  {
+   "key": "rock",
+   "bark": "Area_Yq_Rock_XSJ_Ground_M_01_Lod0.obj",
+   "barkMat": "Area_Yq_Rock_XSJ_Ground_M_01_Lod0_Tint",
+   "leaf": null,
+   "leafMat": null,
+   "mat": null,
+   "pos": [
+    0.32801199545763365,
+    0,
+    -12.235604117935326
+   ],
+   "rot": null,
+   "scale": 0.08000000000000002,
+   "leafLayers": 0,
+   "leafLayerDY": 0
+  },
+  {
+   "key": "rock",
+   "bark": "Area_Yq_Rock_XSJ_Ground_L_02_Lod0.obj",
+   "barkMat": "Area_Yq_Rock_XSJ_Ground_L_02_Lod0_Tint",
+   "leaf": null,
+   "leafMat": null,
+   "mat": null,
+   "pos": [
+    8.562214010255047,
+    0,
+    -16.62463507095997
+   ],
+   "rot": null,
+   "scale": 0.10500000000000001,
+   "leafLayers": 0,
+   "leafLayerDY": 0
+  },
+  {
+   "key": "rock",
+   "bark": "Area_Yq_Rock_XSJ_Ground_M_01_Lod0.obj",
+   "barkMat": "Area_Yq_Rock_XSJ_Ground_M_01_Lod0_Tint",
+   "leaf": null,
+   "leafMat": null,
+   "mat": null,
+   "pos": [
+    20.084201538748975,
+    0,
+    -15.15422213612145
+   ],
+   "rot": null,
+   "scale": 0.13,
+   "leafLayers": 0,
+   "leafLayerDY": 0
+  },
+  {
+   "key": "rock",
+   "bark": "Area_Yq_Rock_XSJ_Ground_L_02_Lod0.obj",
+   "barkMat": "Area_Yq_Rock_XSJ_Ground_L_02_Lod0_Tint",
+   "leaf": null,
+   "leafMat": null,
+   "mat": null,
+   "pos": [
+    12.001821512560118,
+    0,
+    -2.4028900059405913
+   ],
+   "rot": null,
+   "scale": 0.08000000000000002,
+   "leafLayers": 0,
+   "leafLayerDY": 0
+  },
+  {
+   "key": "rock",
+   "bark": "Area_Yq_Rock_XSJ_Ground_M_01_Lod0.obj",
+   "barkMat": "Area_Yq_Rock_XSJ_Ground_M_01_Lod0_Tint",
+   "leaf": null,
+   "leafMat": null,
+   "mat": null,
+   "pos": [
+    18.11309261881152,
+    0,
+    4.648212105998999
+   ],
+   "rot": null,
+   "scale": 0.10500000000000001,
+   "leafLayers": 0,
+   "leafLayerDY": 0
+  },
+  {
+   "key": "rock",
+   "bark": "Area_Yq_Rock_XSJ_Ground_L_02_Lod0.obj",
+   "barkMat": "Area_Yq_Rock_XSJ_Ground_L_02_Lod0_Tint",
+   "leaf": null,
+   "leafMat": null,
+   "mat": null,
+   "pos": [
+    11.014616825008813,
+    0,
+    6.753118997784117
+   ],
+   "rot": null,
+   "scale": 0.24,
+   "leafLayers": 0,
+   "leafLayerDY": 0
+  },
+  {
+   "key": "rock",
+   "bark": "Area_Yq_Rock_XSJ_Ground_M_02_Lod0.obj",
+   "barkMat": "Area_Yq_Rock_XSJ_Ground_L_02_Lod0_Tint",
+   "leaf": null,
+   "leafMat": null,
+   "mat": null,
+   "pos": [
+    5.2827993388171395,
+    0,
+    15.800241490109991
+   ],
+   "rot": null,
+   "scale": 0.33,
+   "leafLayers": 0,
+   "leafLayerDY": 0
+  },
+  {
+   "key": "rock",
+   "bark": "Area_Yq_Rock_XSJ_Ground_L_02_Lod0.obj",
+   "barkMat": "Area_Yq_Rock_XSJ_Ground_L_02_Lod0_Tint",
+   "leaf": null,
+   "leafMat": null,
+   "mat": null,
+   "pos": [
+    -7.480824957899272,
+    0,
+    18.978863452516624
+   ],
+   "rot": null,
+   "scale": 0.42000000000000004,
+   "leafLayers": 0,
+   "leafLayerDY": 0
+  },
+  {
+   "key": "rock",
+   "bark": "Area_Yq_Rock_XSJ_Ground_M_02_Lod0.obj",
+   "barkMat": "Area_Yq_Rock_XSJ_Ground_L_02_Lod0_Tint",
+   "leaf": null,
+   "leafMat": null,
+   "mat": null,
+   "pos": [
+    -21.21719348354995,
+    0,
+    11.51391769475558
+   ],
+   "rot": null,
+   "scale": 0.51,
+   "leafLayers": 0,
+   "leafLayerDY": 0
+  },
+  {
+   "key": "rock",
+   "bark": "Area_Yq_Rock_XSJ_Ground_L_02_Lod0.obj",
+   "barkMat": "Area_Yq_Rock_XSJ_Ground_L_02_Lod0_Tint",
+   "leaf": null,
+   "leafMat": null,
+   "mat": null,
+   "pos": [
+    -12.660056878762514,
+    0,
+    -2.578635264340028
+   ],
+   "rot": null,
+   "scale": 0.24,
+   "leafLayers": 0,
+   "leafLayerDY": 0
+  },
+  {
+   "key": "rock",
+   "bark": "Area_Yq_Rock_XSJ_Ground_M_02_Lod0.obj",
+   "barkMat": "Area_Yq_Rock_XSJ_Ground_L_02_Lod0_Tint",
+   "leaf": null,
+   "leafMat": null,
+   "mat": null,
+   "pos": [
+    -10.368208414806736,
+    0,
+    -13.040546547868722
+   ],
+   "rot": null,
+   "scale": 0.33,
+   "leafLayers": 0,
+   "leafLayerDY": 0
+  },
+  {
+   "key": "rock",
+   "bark": "Area_Yq_Rock_XSJ_Ground_L_02_Lod0.obj",
+   "barkMat": "Area_Yq_Rock_XSJ_Ground_L_02_Lod0_Tint",
+   "leaf": null,
+   "leafMat": null,
+   "mat": null,
+   "pos": [
+    0.5385224121409543,
+    0,
+    -20.392890761528193
+   ],
+   "rot": null,
+   "scale": 0.42000000000000004,
+   "leafLayers": 0,
+   "leafLayerDY": 0
+  },
+  {
+   "key": "rock",
+   "bark": "Area_Yq_Rock_XSJ_Ground_M_02_Lod0.obj",
+   "barkMat": "Area_Yq_Rock_XSJ_Ground_L_02_Lod0_Tint",
+   "leaf": null,
+   "leafMat": null,
+   "mat": null,
+   "pos": [
+    15.99964837007848,
+    0,
+    -18.076251050310322
+   ],
+   "rot": null,
+   "scale": 0.51,
+   "leafLayers": 0,
+   "leafLayerDY": 0
+  },
+  {
+   "key": "rock",
+   "bark": "Area_Yq_Rock_XSJ_Ground_L_02_Lod0.obj",
+   "barkMat": "Area_Yq_Rock_XSJ_Ground_L_02_Lod0_Tint",
+   "leaf": null,
+   "leafMat": null,
+   "mat": null,
+   "pos": [
+    12.778507230397212,
+    0,
+    -1.9068699385868364
+   ],
+   "rot": null,
+   "scale": 0.24,
+   "leafLayers": 0,
+   "leafLayerDY": 0
+  },
+  {
+   "key": "rock",
+   "bark": "Area_Yq_Rock_XSJ_Ground_M_01_Lod0.obj",
+   "barkMat": "Area_Yq_Rock_XSJ_Ground_M_01_Lod0_Tint",
+   "leaf": null,
+   "leafMat": null,
+   "mat": null,
+   "pos": [
+    2.233868208349023,
+    0,
+    9.952378249831922
+   ],
+   "rot": null,
+   "scale": 0.15000000000000002,
+   "leafLayers": 0,
+   "leafLayerDY": 0
+  },
+  {
+   "key": "rock",
+   "bark": "Area_Yq_Rock_XSJ_Ground_L_02_Lod0.obj",
+   "barkMat": "Area_Yq_Rock_XSJ_Ground_L_02_Lod0_Tint",
+   "leaf": null,
+   "leafMat": null,
+   "mat": null,
+   "pos": [
+    -5.659673343435023,
+    0,
+    13.110549097791862
+   ],
+   "rot": null,
+   "scale": 0.195,
+   "leafLayers": 0,
+   "leafLayerDY": 0
+  },
+  {
+   "key": "rock",
+   "bark": "Area_Yq_Rock_XSJ_Ground_M_01_Lod0.obj",
+   "barkMat": "Area_Yq_Rock_XSJ_Ground_M_01_Lod0_Tint",
+   "leaf": null,
+   "leafMat": null,
+   "mat": null,
+   "pos": [
+    -15.794947705613474,
+    0,
+    9.359980073533043
+   ],
+   "rot": null,
+   "scale": 0.24,
+   "leafLayers": 0,
+   "leafLayerDY": 0
+  },
+  {
+   "key": "rock",
+   "bark": "Area_Yq_Rock_XSJ_Ground_L_02_Lod0.obj",
+   "barkMat": "Area_Yq_Rock_XSJ_Ground_L_02_Lod0_Tint",
+   "leaf": null,
+   "leafMat": null,
+   "mat": null,
+   "pos": [
+    -22.342270338763253,
+    0,
+    -2.0920220146116306
+   ],
+   "rot": null,
+   "scale": 0.15000000000000002,
+   "leafLayers": 0,
+   "leafLayerDY": 0
+  },
+  {
+   "key": "rock",
+   "bark": "Area_Yq_Rock_XSJ_Ground_M_01_Lod0.obj",
+   "barkMat": "Area_Yq_Rock_XSJ_Ground_M_01_Lod0_Tint",
+   "leaf": null,
+   "leafMat": null,
+   "mat": null,
+   "pos": [
+    -19.908456111013223,
+    0,
+    -17.520381710335542
+   ],
+   "rot": null,
+   "scale": 0.195,
+   "leafLayers": 0,
+   "leafLayerDY": 0
+  },
+  {
+   "key": "rock",
+   "bark": "Area_Yq_Rock_XSJ_Ground_L_02_Lod0.obj",
+   "barkMat": "Area_Yq_Rock_XSJ_Ground_L_02_Lod0_Tint",
+   "leaf": null,
+   "leafMat": null,
+   "mat": null,
+   "pos": [
+    -2.233868208349029,
+    0,
+    -9.95237824983192
+   ],
+   "rot": null,
+   "scale": 0.24,
+   "leafLayers": 0,
+   "leafLayerDY": 0
+  },
+  {
+   "key": "rock",
+   "bark": "Area_Yq_Rock_XSJ_Ground_M_01_Lod0.obj",
+   "barkMat": "Area_Yq_Rock_XSJ_Ground_M_01_Lod0_Tint",
+   "leaf": null,
+   "leafMat": null,
+   "mat": null,
+   "pos": [
+    5.659673343435016,
+    0,
+    -13.110549097791864
+   ],
+   "rot": null,
+   "scale": 0.15000000000000002,
+   "leafLayers": 0,
+   "leafLayerDY": 0
+  },
+  {
+   "key": "rock",
+   "bark": "Area_Yq_Rock_XSJ_Ground_L_02_Lod0.obj",
+   "barkMat": "Area_Yq_Rock_XSJ_Ground_L_02_Lod0_Tint",
+   "leaf": null,
+   "leafMat": null,
+   "mat": null,
+   "pos": [
+    15.79494770561347,
+    0,
+    -9.35998007353305
+   ],
+   "rot": null,
+   "scale": 0.195,
+   "leafLayers": 0,
+   "leafLayerDY": 0
+  },
+  {
+   "key": "rock",
+   "bark": "Area_Yq_Rock_XSJ_Ground_M_01_Lod0.obj",
+   "barkMat": "Area_Yq_Rock_XSJ_Ground_M_01_Lod0_Tint",
+   "leaf": null,
+   "leafMat": null,
+   "mat": null,
+   "pos": [
+    22.342270338763253,
+    0,
+    2.0920220146116177
+   ],
+   "rot": null,
+   "scale": 0.24,
+   "leafLayers": 0,
+   "leafLayerDY": 0
+  },
+  {
+   "key": "rock",
+   "bark": "Area_Yq_Rock_XSJ_Ground_L_02_Lod0.obj",
+   "barkMat": "Area_Yq_Rock_XSJ_Ground_L_02_Lod0_Tint",
+   "leaf": null,
+   "leafMat": null,
+   "mat": null,
+   "pos": [
+    19.908456111013233,
+    0,
+    17.52038171033553
+   ],
+   "rot": null,
+   "scale": 0.15000000000000002,
+   "leafLayers": 0,
+   "leafLayerDY": 0
+  },
+  {
+   "key": "mushroom",
+   "bark": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0.obj",
+   "barkMat": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0",
+   "leaf": null,
+   "leafMat": null,
+   "mat": null,
+   "pos": [
+    11.347421686142384,
+    0,
+    -8.94309902519151
+   ],
+   "rot": null,
+   "scale": 0.09847582663176582,
+   "leafLayers": 0,
+   "leafLayerDY": 0
+  },
+  {
+   "key": "mushroom",
+   "bark": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0.obj",
+   "barkMat": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0",
+   "leaf": null,
+   "leafMat": null,
+   "mat": null,
+   "pos": [
+    24.174951344854307,
+    0,
+    -6.5450669524966365
+   ],
+   "rot": null,
+   "scale": 0.13488226741319523,
+   "leafLayers": 0,
+   "leafLayerDY": 0
+  },
+  {
+   "key": "mushroom",
+   "bark": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0.obj",
+   "barkMat": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0",
+   "leaf": null,
+   "leafMat": null,
+   "mat": null,
+   "pos": [
+    -14.068102930329209,
+    0,
+    -14.940586292889542
+   ],
+   "rot": null,
+   "scale": 0.13215343842050062,
+   "leafLayers": 0,
+   "leafLayerDY": 0
+  },
+  {
+   "key": "mushroom",
+   "bark": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0.obj",
+   "barkMat": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0",
+   "leaf": null,
+   "leafMat": null,
+   "mat": null,
+   "pos": [
+    17.73685488837601,
+    0,
+    -9.41724597788971
+   ],
+   "rot": null,
+   "scale": 0.13211865769233552,
+   "leafLayers": 0,
+   "leafLayerDY": 0
+  },
+  {
+   "key": "mushroom",
+   "bark": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0.obj",
+   "barkMat": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0",
+   "leaf": null,
+   "leafMat": null,
+   "mat": null,
+   "pos": [
+    7.431823047933594,
+    0,
+    3.610132018266512
+   ],
+   "rot": null,
+   "scale": 0.10096018585143612,
+   "leafLayers": 0,
+   "leafLayerDY": 0
+  },
+  {
+   "key": "mushroom",
+   "bark": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0.obj",
+   "barkMat": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0",
+   "leaf": null,
+   "leafMat": null,
+   "mat": null,
+   "pos": [
+    -8.188130260441465,
+    0,
+    6.9456582060575265
+   ],
+   "rot": null,
+   "scale": 0.12466117228381335,
+   "leafLayers": 0,
+   "leafLayerDY": 0
+  },
+  {
+   "key": "mushroom",
+   "bark": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0.obj",
+   "barkMat": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0",
+   "leaf": null,
+   "leafMat": null,
+   "mat": null,
+   "pos": [
+    13.10650104713986,
+    0,
+    -7.090680429564238
+   ],
+   "rot": null,
+   "scale": 0.10949330088216812,
+   "leafLayers": 0,
+   "leafLayerDY": 0
+  },
+  {
+   "key": "mushroom",
+   "bark": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0.obj",
+   "barkMat": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0",
+   "leaf": null,
+   "leafMat": null,
+   "mat": null,
+   "pos": [
+    -1.3009246237008998,
+    0,
+    7.076548654959895
+   ],
+   "rot": null,
+   "scale": 0.09667489571496844,
+   "leafLayers": 0,
+   "leafLayerDY": 0
+  },
+  {
+   "key": "mushroom",
+   "bark": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0.obj",
+   "barkMat": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0",
+   "leaf": null,
+   "leafMat": null,
+   "mat": null,
+   "pos": [
+    -18.89284950690959,
+    0,
+    -5.240233268947793
+   ],
+   "rot": null,
+   "scale": 0.146416399681475,
+   "leafLayers": 0,
+   "leafLayerDY": 0
+  },
+  {
+   "key": "mushroom",
+   "bark": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0.obj",
+   "barkMat": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0",
+   "leaf": null,
+   "leafMat": null,
+   "mat": null,
+   "pos": [
+    25.805836500441597,
+    0,
+    -12.170868603266767
+   ],
+   "rot": null,
+   "scale": 0.11756028759060429,
+   "leafLayers": 0,
+   "leafLayerDY": 0
+  },
+  {
+   "key": "mushroom",
+   "bark": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0.obj",
+   "barkMat": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0",
+   "leaf": null,
+   "leafMat": null,
+   "mat": null,
+   "pos": [
+    7.504015420452656,
+    0,
+    -4.699607972153053
+   ],
+   "rot": null,
+   "scale": 0.1483299163216725,
+   "leafLayers": 0,
+   "leafLayerDY": 0
+  },
+  {
+   "key": "mushroom",
+   "bark": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0.obj",
+   "barkMat": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0",
+   "leaf": null,
+   "leafMat": null,
+   "mat": null,
+   "pos": [
+    -1.2862485996063393,
+    0,
+    -17.219647001031472
+   ],
+   "rot": null,
+   "scale": 0.1032343713217415,
+   "leafLayers": 0,
+   "leafLayerDY": 0
+  },
+  {
+   "key": "mushroom",
+   "bark": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0.obj",
+   "barkMat": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0",
+   "leaf": null,
+   "leafMat": null,
+   "mat": null,
+   "pos": [
+    -10.906134603689926,
+    0,
+    11.722333542564577
+   ],
+   "rot": null,
+   "scale": 0.1217505279299803,
+   "leafLayers": 0,
+   "leafLayerDY": 0
+  },
+  {
+   "key": "mushroom",
+   "bark": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0.obj",
+   "barkMat": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0",
+   "leaf": null,
+   "leafMat": null,
+   "mat": null,
+   "pos": [
+    -16.691986478285205,
+    0,
+    7.275077214742518
+   ],
+   "rot": null,
+   "scale": 0.0764017201634124,
+   "leafLayers": 0,
+   "leafLayerDY": 0
+  },
+  {
+   "key": "mushroom",
+   "bark": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0.obj",
+   "barkMat": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0",
+   "leaf": null,
+   "leafMat": null,
+   "mat": null,
+   "pos": [
+    -24.79443766569028,
+    0,
+    10.866145678681542
+   ],
+   "rot": null,
+   "scale": 0.10479616178432481,
+   "leafLayers": 0,
+   "leafLayerDY": 0
+  },
+  {
+   "key": "mushroom",
+   "bark": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0.obj",
+   "barkMat": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0",
+   "leaf": null,
+   "leafMat": null,
+   "mat": null,
+   "pos": [
+    8.717052137165707,
+    0,
+    -8.431342173018935
+   ],
+   "rot": null,
+   "scale": 0.1279493548232131,
+   "leafLayers": 0,
+   "leafLayerDY": 0
+  },
+  {
+   "key": "mushroom",
+   "bark": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0.obj",
+   "barkMat": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0",
+   "leaf": null,
+   "leafMat": null,
+   "mat": null,
+   "pos": [
+    21.11104966723195,
+    0,
+    6.89256979960547
+   ],
+   "rot": null,
+   "scale": 0.1144134609028697,
+   "leafLayers": 0,
+   "leafLayerDY": 0
+  },
+  {
+   "key": "mushroom",
+   "bark": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0.obj",
+   "barkMat": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0",
+   "leaf": null,
+   "leafMat": null,
+   "mat": null,
+   "pos": [
+    -27.281644650119954,
+    0,
+    11.507416062107554
+   ],
+   "rot": null,
+   "scale": 0.08050345841795206,
+   "leafLayers": 0,
+   "leafLayerDY": 0
+  },
+  {
+   "key": "mushroom",
+   "bark": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0.obj",
+   "barkMat": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0",
+   "leaf": null,
+   "leafMat": null,
+   "mat": null,
+   "pos": [
+    15.736792792170618,
+    0,
+    -16.36229145089107
+   ],
+   "rot": null,
+   "scale": 0.12046041936147958,
+   "leafLayers": 0,
+   "leafLayerDY": 0
+  },
+  {
+   "key": "mushroom",
+   "bark": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0.obj",
+   "barkMat": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0",
+   "leaf": null,
+   "leafMat": null,
+   "mat": null,
+   "pos": [
+    -14.046934484948986,
+    0,
+    15.184220020411294
+   ],
+   "rot": null,
+   "scale": 0.15662437583319844,
+   "leafLayers": 0,
+   "leafLayerDY": 0
+  },
+  {
+   "key": "mushroom",
+   "bark": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0.obj",
+   "barkMat": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0",
+   "leaf": null,
+   "leafMat": null,
+   "mat": null,
+   "pos": [
+    10.548251150691202,
+    0,
+    10.900555867368121
+   ],
+   "rot": null,
+   "scale": 0.1571924534952268,
+   "leafLayers": 0,
+   "leafLayerDY": 0
+  },
+  {
+   "key": "mushroom",
+   "bark": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0.obj",
+   "barkMat": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0",
+   "leaf": null,
+   "leafMat": null,
+   "mat": null,
+   "pos": [
+    7.040282310281002,
+    0,
+    -8.474362944800534
+   ],
+   "rot": null,
+   "scale": 0.07328693290241062,
+   "leafLayers": 0,
+   "leafLayerDY": 0
+  },
+  {
+   "key": "mushroom",
+   "bark": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0.obj",
+   "barkMat": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0",
+   "leaf": null,
+   "leafMat": null,
+   "mat": null,
+   "pos": [
+    -6.122496259678842,
+    0,
+    25.305260454976647
+   ],
+   "rot": null,
+   "scale": 0.08956164865754546,
+   "leafLayers": 0,
+   "leafLayerDY": 0
+  },
+  {
+   "key": "mushroom",
+   "bark": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0.obj",
+   "barkMat": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0",
+   "leaf": null,
+   "leafMat": null,
+   "mat": null,
+   "pos": [
+    6.496747946508999,
+    0,
+    -11.304256715645268
+   ],
+   "rot": null,
+   "scale": 0.12980040933238343,
+   "leafLayers": 0,
+   "leafLayerDY": 0
+  },
+  {
+   "key": "mushroom",
+   "bark": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0.obj",
+   "barkMat": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0",
+   "leaf": null,
+   "leafMat": null,
+   "mat": null,
+   "pos": [
+    -8.730317329702961,
+    0,
+    6.065167744605988
+   ],
+   "rot": null,
+   "scale": 0.10272031158907341,
+   "leafLayers": 0,
+   "leafLayerDY": 0
+  },
+  {
+   "key": "mushroom",
+   "bark": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0.obj",
+   "barkMat": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0",
+   "leaf": null,
+   "leafMat": null,
+   "mat": null,
+   "pos": [
+    23.850620968625893,
+    0,
+    -21.50446924402512
+   ],
+   "rot": null,
+   "scale": 0.12209314865758643,
+   "leafLayers": 0,
+   "leafLayerDY": 0
+  },
+  {
+   "key": "mushroom",
+   "bark": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0.obj",
+   "barkMat": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0",
+   "leaf": null,
+   "leafMat": null,
+   "mat": null,
+   "pos": [
+    13.426024131146287,
+    0,
+    9.56952873390511
+   ],
+   "rot": null,
+   "scale": 0.08300526689505205,
+   "leafLayers": 0,
+   "leafLayerDY": 0
+  },
+  {
+   "key": "mushroom",
+   "bark": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0.obj",
+   "barkMat": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0",
+   "leaf": null,
+   "leafMat": null,
+   "mat": null,
+   "pos": [
+    -1.6362121258694722,
+    0,
+    12.643258448943547
+   ],
+   "rot": null,
+   "scale": 0.09206902424804866,
+   "leafLayers": 0,
+   "leafLayerDY": 0
+  },
+  {
+   "key": "mushroom",
+   "bark": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0.obj",
+   "barkMat": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0",
+   "leaf": null,
+   "leafMat": null,
+   "mat": null,
+   "pos": [
+    -2.9353272415976552,
+    0,
+    -30.346433215867087
+   ],
+   "rot": null,
+   "scale": 0.09364686888409779,
+   "leafLayers": 0,
+   "leafLayerDY": 0
+  },
+  {
+   "key": "mushroom",
+   "bark": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0.obj",
+   "barkMat": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0",
+   "leaf": null,
+   "leafMat": null,
+   "mat": null,
+   "pos": [
+    7.962674695265499,
+    0,
+    1.0217580697652635
+   ],
+   "rot": null,
+   "scale": 0.13507907705614342,
+   "leafLayers": 0,
+   "leafLayerDY": 0
+  },
+  {
+   "key": "mushroom",
+   "bark": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0.obj",
+   "barkMat": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0",
+   "leaf": null,
+   "leafMat": null,
+   "mat": null,
+   "pos": [
+    3.5617529340422855,
+    0,
+    -6.539455145009357
+   ],
+   "rot": null,
+   "scale": 0.08475833022966982,
+   "leafLayers": 0,
+   "leafLayerDY": 0
+  },
+  {
+   "key": "mushroom",
+   "bark": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0.obj",
+   "barkMat": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0",
+   "leaf": null,
+   "leafMat": null,
+   "mat": null,
+   "pos": [
+    -2.1964279132371822,
+    0,
+    8.706227423981193
+   ],
+   "rot": null,
+   "scale": 0.1331785582541488,
+   "leafLayers": 0,
+   "leafLayerDY": 0
+  },
+  {
+   "key": "mushroom",
+   "bark": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0.obj",
+   "barkMat": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0",
+   "leaf": null,
+   "leafMat": null,
+   "mat": null,
+   "pos": [
+    7.644230107394442,
+    0,
+    -21.593757538642784
+   ],
+   "rot": null,
+   "scale": 0.15932246912037953,
+   "leafLayers": 0,
+   "leafLayerDY": 0
+  },
+  {
+   "key": "mushroom",
+   "bark": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0.obj",
+   "barkMat": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0",
+   "leaf": null,
+   "leafMat": null,
+   "mat": null,
+   "pos": [
+    -1.9530270359245299,
+    0,
+    12.5591463841184
+   ],
+   "rot": null,
+   "scale": 0.15846461550798266,
+   "leafLayers": 0,
+   "leafLayerDY": 0
+  },
+  {
+   "key": "mushroom",
+   "bark": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0.obj",
+   "barkMat": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0",
+   "leaf": null,
+   "leafMat": null,
+   "mat": null,
+   "pos": [
+    -9.106475811858544,
+    0,
+    3.4399578869631995
+   ],
+   "rot": null,
+   "scale": 0.09895115493098275,
+   "leafLayers": 0,
+   "leafLayerDY": 0
+  },
+  {
+   "key": "mushroom",
+   "bark": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0.obj",
+   "barkMat": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0",
+   "leaf": null,
+   "leafMat": null,
+   "mat": null,
+   "pos": [
+    24.495333735545756,
+    0,
+    10.340403364834744
+   ],
+   "rot": null,
+   "scale": 0.07187967634061351,
+   "leafLayers": 0,
+   "leafLayerDY": 0
+  },
+  {
+   "key": "mushroom",
+   "bark": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0.obj",
+   "barkMat": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0",
+   "leaf": null,
+   "leafMat": null,
+   "mat": null,
+   "pos": [
+    28.161198383204948,
+    0,
+    -11.32837659794145
+   ],
+   "rot": null,
+   "scale": 0.09967057466506958,
+   "leafLayers": 0,
+   "leafLayerDY": 0
+  },
+  {
+   "key": "mushroom",
+   "bark": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0.obj",
+   "barkMat": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0",
+   "leaf": null,
+   "leafMat": null,
+   "mat": null,
+   "pos": [
+    -6.040667255893885,
+    0,
+    26.51480782145189
+   ],
+   "rot": null,
+   "scale": 0.08015331499511376,
+   "leafLayers": 0,
+   "leafLayerDY": 0
+  },
+  {
+   "key": "mushroom",
+   "bark": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0.obj",
+   "barkMat": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0",
+   "leaf": null,
+   "leafMat": null,
+   "mat": null,
+   "pos": [
+    17.407955685653125,
+    0,
+    16.215968831343915
+   ],
+   "rot": null,
+   "scale": 0.1093859012518078,
+   "leafLayers": 0,
+   "leafLayerDY": 0
+  },
+  {
+   "key": "mushroom",
+   "bark": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0.obj",
+   "barkMat": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0",
+   "leaf": null,
+   "leafMat": null,
+   "mat": null,
+   "pos": [
+    4.553447896448329,
+    0,
+    20.926595823565787
+   ],
+   "rot": null,
+   "scale": 0.15068671227898447,
+   "leafLayers": 0,
+   "leafLayerDY": 0
+  },
+  {
+   "key": "mushroom",
+   "bark": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0.obj",
+   "barkMat": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0",
+   "leaf": null,
+   "leafMat": null,
+   "mat": null,
+   "pos": [
+    4.339901259330694,
+    0,
+    -6.05941044290664
+   ],
+   "rot": null,
+   "scale": 0.08566767622018233,
+   "leafLayers": 0,
+   "leafLayerDY": 0
+  },
+  {
+   "key": "mushroom",
+   "bark": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0.obj",
+   "barkMat": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0",
+   "leaf": null,
+   "leafMat": null,
+   "mat": null,
+   "pos": [
+    17.666574373777472,
+    0,
+    -23.486021819017424
+   ],
+   "rot": null,
+   "scale": 0.0796290510497056,
+   "leafLayers": 0,
+   "leafLayerDY": 0
+  },
+  {
+   "key": "mushroom",
+   "bark": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0.obj",
+   "barkMat": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0",
+   "leaf": null,
+   "leafMat": null,
+   "mat": null,
+   "pos": [
+    -21.130113991431276,
+    0,
+    -19.12714301814735
+   ],
+   "rot": null,
+   "scale": 0.1523512649582699,
+   "leafLayers": 0,
+   "leafLayerDY": 0
+  },
+  {
+   "key": "mushroom",
+   "bark": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0.obj",
+   "barkMat": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0",
+   "leaf": null,
+   "leafMat": null,
+   "mat": null,
+   "pos": [
+    7.198784913822477,
+    0,
+    -30.773016627528
+   ],
+   "rot": null,
+   "scale": 0.0780878556985408,
+   "leafLayers": 0,
+   "leafLayerDY": 0
+  },
+  {
+   "key": "mushroom",
+   "bark": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0.obj",
+   "barkMat": "Area_Yq_Botany_XSJ_Beikemogu_02_Lod0",
+   "leaf": null,
+   "leafMat": null,
+   "mat": null,
+   "pos": [
+    6.499804063460866,
+    0,
+    -13.160230643177538
+   ],
+   "rot": null,
+   "scale": 0.11923036591382696,
+   "leafLayers": 0,
+   "leafLayerDY": 0
+  },
+  {
+   "key": "rock",
+   "bark": "Area_Yq_Stem_XSJ_Yuanzhu_01_Lod0.obj",
+   "barkMat": "Area_Yq_Stem_XSJ_Yuanzhu_01",
+   "leaf": null,
+   "leafMat": null,
+   "mat": null,
+   "pos": [
+    -13.37260149451257,
+    0,
+    -5.009184491407771
+   ],
+   "rot": null,
+   "scale": 0.1,
+   "leafLayers": 0,
+   "leafLayerDY": 0
+  },
+  {
+   "key": "rock",
+   "bark": "Area_Yq_Stem_XSJ_Yuanzhu_01_Lod0.obj",
+   "barkMat": "Area_Yq_Stem_XSJ_Yuanzhu_01",
+   "leaf": null,
+   "leafMat": null,
+   "mat": null,
+   "pos": [
+    -3.3545996077916107,
+    0,
+    -20.122292649482173
+   ],
+   "rot": null,
+   "scale": 0.1,
+   "leafLayers": 0,
+   "leafLayerDY": 0
+  },
+  {
+   "key": "rock",
+   "bark": "Area_Yq_Stem_XSJ_Yuanzhu_01_Lod0.obj",
+   "barkMat": "Area_Yq_Stem_XSJ_Yuanzhu_01",
+   "leaf": null,
+   "leafMat": null,
+   "mat": null,
+   "pos": [
+    11.024381769058442,
+    0,
+    -9.07642036322976
+   ],
+   "rot": null,
+   "scale": 0.1,
+   "leafLayers": 0,
+   "leafLayerDY": 0
+  },
+  {
+   "key": "rock",
+   "bark": "Area_Yq_Stem_XSJ_Yuanzhu_01_Lod0.obj",
+   "barkMat": "Area_Yq_Stem_XSJ_Yuanzhu_01",
+   "leaf": null,
+   "leafMat": null,
+   "mat": null,
+   "pos": [
+    19.103716420732244,
+    0,
+    7.155977844868242
+   ],
+   "rot": null,
+   "scale": 0.1,
+   "leafLayers": 0,
+   "leafLayerDY": 0
+  },
+  {
+   "key": "rock",
+   "bark": "Area_Yq_Stem_XSJ_Yuanzhu_01_Lod0.obj",
+   "barkMat": "Area_Yq_Stem_XSJ_Yuanzhu_01",
+   "leaf": null,
+   "leafMat": null,
+   "mat": null,
+   "pos": [
+    2.348219725454129,
+    0,
+    14.085604854637522
+   ],
+   "rot": null,
+   "scale": 0.1,
+   "leafLayers": 0,
+   "leafLayerDY": 0
+  },
+  {
+   "key": "rock",
+   "bark": "Area_Yq_Stem_XSJ_Yuanzhu_01_Lod0.obj",
+   "barkMat": "Area_Yq_Stem_XSJ_Yuanzhu_01",
+   "leaf": null,
+   "leafMat": null,
+   "mat": null,
+   "pos": [
+    -15.749116812940652,
+    0,
+    12.966314804613914
+   ],
+   "rot": null,
+   "scale": 0.1,
+   "leafLayers": 0,
+   "leafLayerDY": 0
+  }
+ ],
+ "extras": [
+  {
+   "kind": "ruin",
+   "obj": "Area_Yq_Build_Common_Ruin_Pingtai_A_01_Lod0.obj",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "rot": 0,
+   "sc": 1.55
+  },
+  {
+   "kind": "ruin",
+   "obj": "Area_Yq_Build_Common_Ruin_Jitan_C_02_Lod0.obj",
+   "pos": [
+    0,
+    0.42,
+    0
+   ],
+   "rot": 0.3,
+   "sc": 0.85
+  },
+  {
+   "kind": "ruin",
+   "obj": "Area_Yq_Build_Common_Ruin_Pillar_02A_Lod0.obj",
+   "pos": [
+    -10.5,
+    0,
+    -10.5
+   ],
+   "rot": 0,
+   "sc": 1
+  },
+  {
+   "kind": "ruin",
+   "obj": "Area_Yq_Build_Common_Ruin_Pillar_02A_Lod0.obj",
+   "pos": [
+    10.5,
+    0,
+    -10.5
+   ],
+   "rot": 0,
+   "sc": 1
+  },
+  {
+   "kind": "ruin",
+   "obj": "Area_Yq_Build_Common_Ruin_Pillar_02A_Lod0.obj",
+   "pos": [
+    -10.5,
+    0,
+    10.5
+   ],
+   "rot": 0,
+   "sc": 1
+  },
+  {
+   "kind": "ruin",
+   "obj": "Area_Yq_Build_Common_Ruin_Pillar_02A_Lod0.obj",
+   "pos": [
+    10.5,
+    0,
+    10.5
+   ],
+   "rot": 0,
+   "sc": 1
+  },
+  {
+   "kind": "ruin",
+   "obj": "Area_Yq_Build_XSJ_POI_Ruin_Damen_B_01_Lod0.obj",
+   "pos": [
+    -17,
+    0,
+    -17
+   ],
+   "rot": 0.35,
+   "sc": 1
+  },
+  {
+   "kind": "ruin",
+   "obj": "Area_Yq_Build_XSJ_POI_Ruin_Damen_B_07_Lod0.obj",
+   "pos": [
+    17.5,
+    0,
+    -13
+   ],
+   "rot": -1.1,
+   "sc": 1
+  },
+  {
+   "kind": "ruin",
+   "obj": "Area_Yq_Build_XSJ_POI_Ruin_Damen_A_02_Lod0.obj",
+   "pos": [
+    24.48,
+    0,
+    4.08
+   ],
+   "rot": -1.5707963267948966,
+   "sc": 1
+  },
+  {
+   "kind": "ruin",
+   "obj": "Area_Yq_Build_XSJ_POI_Ruin_Damen_B_06_Lod0.obj",
+   "pos": [
+    -9.520000000000001,
+    0,
+    -22.44
+   ],
+   "rot": 3.141592653589793,
+   "sc": 1
+  },
+  {
+   "kind": "wisp",
+   "pos": [
+    4.8,
+    2.45,
+    -4.2
+   ],
+   "sc": 0.85,
+   "bobAmp": 0.22,
+   "bobSpeed": 1.15,
+   "spinSpeed": 0.5,
+   "phase": 0
+  },
+  {
+   "kind": "wisp",
+   "pos": [
+    -5.6,
+    2.2,
+    -2
+   ],
+   "sc": 0.85,
+   "bobAmp": 0.22,
+   "bobSpeed": 1.15,
+   "spinSpeed": 0.5,
+   "phase": 1.7
+  },
+  {
+   "kind": "wisp",
+   "pos": [
+    2.4,
+    2.7,
+    6.4
+   ],
+   "sc": 0.85,
+   "bobAmp": 0.22,
+   "bobSpeed": 1.15,
+   "spinSpeed": 0.5,
+   "phase": 3.4
+  },
+  {
+   "kind": "wisp",
+   "pos": [
+    -4.4,
+    2.35,
+    6.8
+   ],
+   "sc": 0.85,
+   "bobAmp": 0.22,
+   "bobSpeed": 1.15,
+   "spinSpeed": 0.5,
+   "phase": 5.1
+  },
+  {
+   "kind": "wisp",
+   "pos": [
+    7.6,
+    2.55,
+    3
+   ],
+   "sc": 0.85,
+   "bobAmp": 0.22,
+   "bobSpeed": 1.15,
+   "spinSpeed": 0.5,
+   "phase": 6.8
+  },
+  {
+   "kind": "wisp",
+   "pos": [
+    -8.2,
+    2.6,
+    1.2
+   ],
+   "sc": 0.85,
+   "bobAmp": 0.22,
+   "bobSpeed": 1.15,
+   "spinSpeed": 0.5,
+   "phase": 8.5
+  }
+ ]
+}

@@ -1,0 +1,295 @@
+{
+  "schema": "teyvat-planet-manifest@3",
+  "builtBy": "路线A-webgpu/scripts/teyvat.mjs",
+  "source": {
+    "dirName": "提瓦特星球_第二版_轻修边缘_模之屋PMX_by_白令令_109d2b05fe574006bb63b29726d1d270",
+    "dir": "公用区/素材/提瓦特星球_第二版_轻修边缘_模之屋PMX_by_白令令_109d2b05fe574006bb63b29726d1d270",
+    "model": {
+      "file": "model.pmx",
+      "bytes": 2146203,
+      "sha256": "15ff4aa33f5083bff3bb9b8faad0ffa32fa98a999912746230be44dce71cd89b"
+    },
+    "texture": {
+      "file": "texture.jpg",
+      "bytes": 3025635,
+      "sha256": "50d288ff3617d279f857aa8c0cdc4d58a86b294e2d05f30f6a2a3373de1fe153",
+      "width": 8192,
+      "height": 4096
+    },
+    "credit": "模之屋 PMX 模型，作者：白令令（素材目录名原样保留）",
+    "license": "素材目录内没有附带许可文件；公开分发前需向作者确认授权。"
+  },
+  "exported": {
+    "texture": {
+      "url": "/venue/teyvat/texture.jpg",
+      "file": "texture.jpg",
+      "bytes": 211959,
+      "sha256": "8a8cb141c2e66423740a9d60a923e768bcd33f9a4ef45f40a3155bcf96808c42",
+      "width": 2048,
+      "height": 1024,
+      "codec": "mjpeg"
+    },
+    "encoder": {
+      "name": "ffmpeg",
+      "version": "ffmpeg version N-126755-g52f05ac780-20260922",
+      "filter": "scale=2048:1024:flags=lanczos",
+      "quality": 2,
+      "args": [
+        "-vf",
+        "scale=2048:1024:flags=lanczos",
+        "-map_metadata",
+        "-1",
+        "-frames:v",
+        "1",
+        "-q:v",
+        "2",
+        "-f",
+        "image2pipe",
+        "-vcodec",
+        "mjpeg"
+      ]
+    },
+    "derivedFromSource": true,
+    "modelShipped": false,
+    "note": "由源 texture.jpg（8192×4096）经本机 ffmpeg 离线缩放（lanczos → 2048×1024，mjpeg q:v 2）；8K 原图只留公用区素材目录，不打包。model.pmx 不打包，运行时由 three SphereGeometry 复现原 UV。"
+  },
+  "model": {
+    "name": "提瓦特星球_第二版_轻修边缘",
+    "comment": "AI generated model converted to PMX",
+    "version": 2,
+    "vertexCount": 33153,
+    "triangleCount": 65536,
+    "textures": [
+      "texture.jpg"
+    ],
+    "materials": [
+      {
+        "name": "材质",
+        "textureIndex": 0,
+        "faceVertexCount": 196608
+      }
+    ],
+    "bbox": {
+      "min": [
+        -10,
+        -10,
+        -10
+      ],
+      "max": [
+        10,
+        10,
+        10
+      ]
+    },
+    "radius": {
+      "min": 10,
+      "max": 10
+    },
+    "uvRange": {
+      "uMin": 0,
+      "uMax": 1,
+      "vMin": 0,
+      "vMax": 1
+    },
+    "uvMapping": {
+      "type": "equirectangular",
+      "formula": "u = 0.75 - atan2(z, x) / (2*PI) (mod 1); v = acos(y / r) / PI; v=0 在图片顶边（北极）",
+      "maxUError": 0,
+      "maxVError": 0,
+      "meanUError": 0,
+      "meanVError": 0,
+      "within002U": 1,
+      "within002V": 1,
+      "consistent": true,
+      "note": "u 在 0/1 接缝处按环形距离比较；PMX 接缝顶点成对重复（u=0 与 u=1）。"
+    },
+    "samples": [
+      {
+        "index": 0,
+        "position": [
+          0,
+          10,
+          0
+        ],
+        "uv": [
+          0,
+          0
+        ]
+      },
+      {
+        "index": 4736,
+        "position": [
+          -1.828,
+          9.0399,
+          3.8651
+        ],
+        "uv": [
+          0.42969,
+          0.14063
+        ]
+      },
+      {
+        "index": 6630,
+        "position": [
+          5.4675,
+          8.1758,
+          -1.8062
+        ],
+        "uv": [
+          0.80078,
+          0.19531
+        ]
+      },
+      {
+        "index": 11051,
+        "position": [
+          0,
+          4.929,
+          -8.7009
+        ],
+        "uv": [
+          0,
+          0.33594
+        ]
+      },
+      {
+        "index": 16576,
+        "position": [
+          0,
+          0,
+          10
+        ],
+        "uv": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "index": 20223,
+        "position": [
+          8.7845,
+          -3.3689,
+          3.3886
+        ],
+        "uv": [
+          0.69141,
+          0.60938
+        ]
+      },
+      {
+        "index": 24201,
+        "position": [
+          -6.4469,
+          -6.7156,
+          -3.6521
+        ],
+        "uv": [
+          0.16797,
+          0.73438
+        ]
+      },
+      {
+        "index": 28843,
+        "position": [
+          -3.7981,
+          -9.2388,
+          -0.4684
+        ],
+        "uv": [
+          0.23047,
+          0.875
+        ]
+      },
+      {
+        "index": 33152,
+        "position": [
+          0,
+          -10,
+          0
+        ],
+        "uv": [
+          1,
+          1
+        ]
+      },
+      {
+        "index": 0,
+        "position": [
+          0,
+          10,
+          0
+        ],
+        "uv": [
+          0,
+          0
+        ]
+      },
+      {
+        "index": 32896,
+        "position": [
+          0,
+          -10,
+          0
+        ],
+        "uv": [
+          0,
+          1
+        ]
+      }
+    ]
+  },
+  "runtime": {
+    "geometry": "THREE.SphereGeometry(TEYVAT_RADIUS, 64, 48) + geometry.rotateY(-PI/2)",
+    "material": "MeshBasicNodeMaterial（TSL colorNode = texture(surface, uv()).rgb × 明暗；缺省不受光，?earthlit=1 换 standard 对照）",
+    "textureUrl": "/venue/teyvat/texture.jpg",
+    "textureColorSpace": "srgb",
+    "radius": 15.5,
+    "axialTiltDeg": 23.4,
+    "defaultYawDeg": 97,
+    "shading": {
+      "model": "single-draw sphere shading in view space: diffuse smoothstep + rim",
+      "lightView": [
+        -0.5014,
+        0.6217,
+        0.6017
+      ],
+      "floor": 0.74,
+      "gain": 1.04,
+      "rim": 0.055,
+      "rimPower": 2,
+      "softLo": -0.2,
+      "softHi": 0.85,
+      "note": "光向固定在视空间（左上亮 −x/+y/+z、右下暗），法线场对球体不随自转改变 ⇒ 自转时光向不随贴图转；乘数上限 gain+rim < 1.1，不曝白。与 teyvat.ts 的纯函数 teyvatShade 同常量。"
+    },
+    "orbit": {
+      "frame": "camera-relative",
+      "center": "camera.position（每帧平移跟随镜头；偏移用世界轴，不随相机朝向旋转）",
+      "radius": 170,
+      "height": 31.5,
+      "periodSeconds": 360,
+      "startAzimuthDeg": -45,
+      "direction": "方位角随时间增大（+Z→+X，顺时针俯看），角速度 360/period 度/秒；方向只由时间决定，不随相机朝向改变",
+      "distanceFromCamera": 172.8938,
+      "angularDiameterDeg": 10.287
+    },
+    "spin": {
+      "axis": "local Y（叠加轴向倾角 R_z(tilt)）",
+      "periodSeconds": 120,
+      "direction": "正角度（右手系绕 +Y）"
+    },
+    "time": {
+      "source": "uTime.value（core/shaders/uniforms；WorldController 每帧更新）",
+      "unit": "seconds",
+      "defaultTimeScale": 1,
+      "frameDeltaCapSeconds": 0.1,
+      "note": "uTime.value += min(rawDelta, 0.1) * (tspeed ?? timeScale)；缺省 timeScale=1 ⇒ 1:1 世界秒（周期按秒计）。?tfreeze=<秒> 把 uTime.value 钉成常数（公转/自转同时定格），?tspeed=<倍数> 缩放。"
+    },
+    "envelope": {
+      "lowestPointAboveCamera": 16,
+      "cameraFar": 200,
+      "farthestPointFromCamera": 188.3938,
+      "farPlaneMargin": 11.6062,
+      "openingView": "相机开场俯角 5~6°（画幅顶缘仰角 ≥16.5°，规划者 20:08 约定的相机执行者目标）：16:9 / 16:10 / 4:3 / 9:16 / 9:19.5 下 t=0 星球上缘仍在画幅内（NDC ≤ 0.98）；中心仰角 10.50°、顶缘 15.64°、张角 10.29°，底缘 5.36° 被前景列车顶部（≈8.2°）自然遮挡约 22% 面积。见 tests/teyvat.test.mjs（用 openingView 的水平方位 + 契约俯角 5°/6° 验收）。"
+    }
+  }
+}
