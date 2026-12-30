@@ -41,6 +41,7 @@ export function nearMoonBoat(p:Point){
 type Phase='dock'|'board'|'out'|'land'|'visit'|'reboard'|'in'|'leave';
 const next={board:'out',out:'land',land:'visit',reboard:'in',in:'leave',leave:'dock'} as const;
 const transfer=1.2;
+const sanctuaryHour=23;
 export function createVoyage(){
     const routes=[sampleRoute([start,{x:-110,y:12,z:87},{x:-55,y:26,z:0},end]),
         sampleRoute([end,{x:24,y:26,z:0},{x:23,y:29,z:25},{x:0,y:29,z:36},
@@ -55,6 +56,14 @@ export function createVoyage(){
         get active(){return phase!=='dock'},get locked(){return phase!=='dock'&&phase!=='visit'},
         get duration(){return phase==='out'?18:26},
         get flying(){return phase==='out'||phase==='in'},
+        // 两次遮幕最深时切换，航行中的星空与月台的黑幕彼此独立。
+        get sanctuary(){return phase==='visit'||(phase==='land'&&elapsed>=transfer/2)
+            ||(phase==='reboard'&&elapsed<transfer/2)},
+        lightingHour(departure:number){
+            if(this.sanctuary)return sanctuaryHour;
+            const delta=(sanctuaryHour-departure+36)%24-12;
+            return departure+delta*this.dark;
+        },
         get platform(){return phase==='land'||phase==='visit'||phase==='reboard'||(phase==='in'&&elapsed<5)},
         get wait(){return phase==='visit'?Math.max(0,Math.ceil(3-elapsed-1e-9)):0},
         get cover(){return this.locked&&!this.flying?ease((.6-Math.abs(elapsed-.6))/.48):0},

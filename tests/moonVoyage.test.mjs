@@ -11,6 +11,53 @@ globalThis.window={location:{search:''}};
 const api=await import('../src/core/world/moonVoyage.ts');
 const voyage=()=>{assert.equal(typeof api.createVoyage,'function','月亮船尚不能启动独立航程');return api.createVoyage()};
 const dock={x:-130,y:12,z:87};
+test('悬庭正面台阶衔接冰面，建筑在空气墙外，背景仅月航层可见并可释放',async t=>{
+ const {TextureLoader,Texture}=await import('three/webgpu');
+ const {arrivalView,createMoonBackdrop}=await import('../src/components/rail/moonBackdrop.ts');
+ const {MOON_LAYER}=await import('../src/core/world/moonPanel.ts');
+ const ready=[],released=[];
+ t.mock.method(TextureLoader.prototype,'load',(url,onLoad)=>{
+  const webp=readFileSync(new URL('../public'+url,import.meta.url));
+  const ice=url.endsWith('/ice.webp');
+  assert.equal(webp.toString('ascii',8,16),ice?'WEBPVP8 ':'WEBPVP8X');
+  if(!ice)assert.ok(webp[20]&16,'需要透明通道');
+  const map=new Texture(ice?{width:webp.readUInt16LE(26),height:webp.readUInt16LE(28)}:
+   {width:webp.readUIntLE(24,3)+1,height:webp.readUIntLE(27,3)+1});
+  map.name=url;
+  map.addEventListener('dispose',()=>released.push(url));
+  ready.push(()=>onLoad(map));
+  return map;
+ });
+ const view=createMoonBackdrop();
+ ready.reverse().forEach(f=>f());
+ const meshes=view.root.children;
+ assert.equal(meshes.length,2);
+ assert.deepEqual(meshes.map(m=>m.name),['悬庭 · 月光冰面','悬庭 · 正面遗迹']);
+ const floor=meshes.find(m=>m.geometry.type==='CircleGeometry');
+ assert.ok(floor.geometry.parameters.radius>api.landing.radius+5);
+ assert.ok(floor.position.y<=0&&floor.position.y>-.03);
+ assert.equal(floor.layers.mask,1<<MOON_LAYER);
+ const front=meshes.find(m=>m.material.map?.name.endsWith('/rotunda.webp'));
+ assert.ok(Math.abs(front.rotation.y-Math.atan2(arrivalView.x,arrivalView.z))<1e-6);
+ assert.deepEqual(meshes.map(m=>m.renderOrder),meshes.map(m=>m.renderOrder).sort((a,b)=>a-b));
+ assert.equal(meshes.at(-1),front);
+ assert.ok(Math.abs(front.position.x*arrivalView.z-front.position.z*arrivalView.x)<1e-6);
+ assert.ok(Math.abs(front.position.y-front.scale.y/2-floor.position.y)<.2);
+ const distances=meshes.filter(m=>m!==floor).map(m=>{
+  assert.equal(m.layers.mask,1<<MOON_LAYER);
+  assert.equal(m.material.depthWrite,false);
+  return Math.hypot(m.position.x,m.position.z);
+ });
+ assert.ok(Math.abs(Math.min(...distances)-api.landing.radius-5)<1e-6);
+ view.dispose();
+ assert.deepEqual(released.sort(),['/moon-sisters/ice.webp','/moon-sisters/rotunda.webp']);
+ ready.length=0;
+ const cancelled=createMoonBackdrop();
+ cancelled.dispose();
+ ready.forEach(f=>f());
+ assert.equal(cancelled.root.children.length,0);
+ assert.equal(released.length,4);
+});
 test('三位女神以原阵形重心为中心，三组两两距离均减半，不能向船平移',()=>{
  const spots=api.sisters,old=[[-3.7,-4.7],[0,-6],[3.7,-4.7]];
  assert.deepEqual(spots.map(p=>p.name),['卡侬','艾莉亚','桑娜妲']);
@@ -23,6 +70,29 @@ test('三位女神以原阵形重心为中心，三组两两距离均减半，�
 });
 function trip(){const v=voyage();assert.ok(v.start(dock));v.step(1.2);return v}
 function arrive(){const v=trip();v.step(v.duration);assert.equal(v.phase,'land');v.step(1.2);return v}
+test('月台黑幕只在下船和返航遮幕中切换，任意出发时刻到站光照相同',()=>{
+ for(const hour of [0,6.5,12,18,23.9]){
+  const v=trip();
+  assert.equal(v.lightingHour(hour),hour);
+  v.step(v.duration+.4);
+  assert.equal(v.sanctuary,false);
+  v.step(.21);
+  assert.ok(v.sanctuary&&v.cover>.99);
+  assert.equal(v.lightingHour(hour),23);
+  v.step(1200);
+  assert.equal(v.phase,'visit');
+  assert.ok(v.sanctuary);
+  assert.equal(v.lightingHour(hour),23);
+  assert.ok(v.back());
+  v.step(.59);
+  assert.ok(v.sanctuary&&v.cover>.99);
+  v.step(.02);
+  assert.equal(v.sanctuary,false);
+  v.step(30);
+  assert.equal(v.phase,'dock');
+  assert.equal(v.lightingHour(hour),hour);
+ }
+});
 test('只在船旁允许登船，取最近周期副本；重复点击不重启',()=>{
  const v=voyage();assert.equal(v.phase,'dock');assert.ok(!v.start({...dock,y:22})&&!v.start({...dock,x:-123}));
  assert.ok(v.start({x:638,y:12,z:-455}));assert.equal(v.phase,'board');assert.ok(v.locked);assert.ok(!v.start(dock));assert.deepEqual(v.offset,{x:768,z:-544});

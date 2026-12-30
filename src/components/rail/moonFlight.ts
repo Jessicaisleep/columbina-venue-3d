@@ -10,10 +10,12 @@ import { SkyClock } from '../../core/sky/sunCycle';
 import { skiffDeck } from './buildingCollision';
 import { makeMoonRibbon } from './moonRibbon';
 import { loadMoonSisters } from './moonSisters';
+import { arrivalView, createMoonBackdrop } from './moonBackdrop';
 
 export function mountMoonFlight(scene:T.Scene, renderer:Parameters<typeof loadMoonSisters>[0], canvas:HTMLCanvasElement) {
-    const root=new T.Group(), island=new T.Group();
-    // 仅保留角色落脚面与圆形边界；不画地板，也不向星空写入深度。
+    const root=new T.Group(), island=new T.Group(), scenery=new T.Group();
+    island.add(scenery);
+    // 装饰地面跟随原有月台高度，空气墙和移动判定仍由航程控制。
     island.position.y=landing.y;island.visible=false;
     island.name='月台 · 三月女神';root.name='月亮船 · 星路';root.add(island);scene.add(root);
     const ribbons=moon.routes.map(path=>makeMoonRibbon(path));
@@ -21,8 +23,10 @@ export function mountMoonFlight(scene:T.Scene, renderer:Parameters<typeof loadMo
     const ride={walk:0,seated:false,hipHeight:.806};
     let boat:T.Group|null=null, passenger:T.Group|null=null;
     const actors:Awaited<ReturnType<typeof loadMoonSisters>>[]=[];
+    let backdrop:ReturnType<typeof createMoonBackdrop>|undefined;
     const present=(name:string)=>actors.some(a=>a.root.getObjectByName(name));
     let disposed=false,loading=false;
+    let stars:T.Object3D|undefined;
     let originalHour=0,running=false,originalMode=CameraMode.Follow;
     let angle=0,pitch=.29,distance=6.6,touch=-1,px=0,py=0;
     const enabled=new Set<T.Object3D>();
@@ -63,17 +67,18 @@ export function mountMoonFlight(scene:T.Scene, renderer:Parameters<typeof loadMo
     }));
     const pos=new T.Vector3(),eye=new T.Vector3(),focus=new T.Vector3();
     const dock=new T.Vector3(skiff.x,skiff.y,skiff.z);
-    function restoreBoat(){if(boat){boat.position.set(0,0,0);boat.rotation.set(0,0,0);}}
+    function restoreBoat(){if(boat){boat.visible=true;boat.position.set(0,0,0);boat.rotation.set(0,0,0);}}
     function stopClockOverride(){
+        backdrop?.dispose();backdrop=undefined;
         SkyClock.set(originalHour);SkyClock._lastStamp=-1;SkyClock.running=running;
         for(const o of enabled)o.layers.disable(MOON_LAYER);
-        enabled.clear();restoreBoat();root.position.set(0,0,0);
+        enabled.clear();stars=undefined;restoreBoat();root.position.set(0,0,0);
     }
     function release(){
         if(passenger?.userData.riding===ride){
             delete passenger.userData.riding;
             markTeleport(passenger.userData.locomotion);
-            passenger.userData.railExitView=moon.active?{x:0,y:2.6,z:4.7}:{x:-2,y:2.55,z:4};
+            passenger.userData.railExitView=moon.active?arrivalView:{x:-2,y:2.55,z:4};
         }
         passenger=null;ride.seated=false;touch=-1;
     }
@@ -86,8 +91,15 @@ export function mountMoonFlight(scene:T.Scene, renderer:Parameters<typeof loadMo
             if(!useMoonPanel.getState().near||!m?.contact||!m.canInteract||m.pendingTeleport||!moon.start(p.position))return;
             originalHour=SkyClock.current;running=SkyClock.running;SkyClock.running=false;
             originalMode=state.cameraMode;
+            if(!backdrop){
+                backdrop=createMoonBackdrop();
+                scenery.add(backdrop.root);
+            }
             prepare();
-            scene.traverse((o:T.Object3D)=>{if(o instanceof T.Light||o.name==='月航星幕')allow(o);});
+            scene.traverse((o:T.Object3D)=>{
+                if(o.name==='月航星幕')stars=o;
+                if(o instanceof T.Light||o===stars)allow(o);
+            });
             root.traverse(allow);boat.traverse(allow);p.traverse(allow);
             root.position.set(moon.offset.x,0,moon.offset.z);
             // createRailView has already baked the dock into vertex coordinates.
@@ -113,6 +125,8 @@ export function mountMoonFlight(scene:T.Scene, renderer:Parameters<typeof loadMo
     document.addEventListener('mousemove',mouse);
     canvas.addEventListener('pointerdown',down);canvas.addEventListener('pointermove',move);canvas.addEventListener('lostpointercapture',up);
     canvas.addEventListener('wheel',wheel,{capture:true,passive:false});
+    const visitor=new T.Vector3(), sight=new T.Ray(), hit=new T.Vector3();
+    const hull=new T.Box3(new T.Vector3(-2.17,0,-.84),new T.Vector3(2.17,1.35,.84));
     const probe=()=>({phase:moon.phase,elapsed:moon.elapsed,wait:moon.wait,angle,light:moon.light,dark:moon.dark,
         platform:island.visible,hour:SkyClock.current,seated:ride.seated,locked:moon.locked,boat:moon.point,yaw:moon.yaw,
         home:!!boat&&!moon.active&&boat.position.lengthSq()===0&&boat.rotation.y===0,names:sisters.filter(s=>present(s.name)).map(s=>s.name)});
@@ -135,14 +149,19 @@ export function mountMoonFlight(scene:T.Scene, renderer:Parameters<typeof loadMo
                 if(!moon.active){stopClockOverride();useGameStore.getState().setCameraMode(originalMode);}
             }
             if(moon.active){
-                const delta=(23-originalHour+36)%24-12;
-                SkyClock.set(originalHour+delta*moon.dark);
+                SkyClock.set(moon.lightingHour(originalHour));
                 const pt=moon.point;
                 pos.set(pt.x+moon.offset.x,pt.y,pt.z+moon.offset.z);
                 boat.rotation.set(0,moon.yaw,0);
                 boat.position.copy(dock).applyQuaternion(boat.quaternion).negate().add(pos);
             }
             island.visible=moon.platform;
+            // 借下船和返航的遮幕切换，飞行相机不穿过背景。
+            if(backdrop)backdrop.root.visible=moon.sanctuary;
+            if(stars){
+                if(moon.sanctuary)stars.layers.disable(MOON_LAYER);
+                else stars.layers.enable(MOON_LAYER);
+            }
             if(island.visible)for(const group of actors)group.prepareRender(scene);
             for(let i=0;i<2;i++){
                 const r=ribbons[i];
@@ -160,9 +179,38 @@ export function mountMoonFlight(scene:T.Scene, renderer:Parameters<typeof loadMo
                 }
                 Object.assign(p.userData.locomotion,{y:p.position.y,groundY:p.position.y,canInteract:false});
             }
+            if(backdrop?.root.visible){
+                visitor.copy(p.position).sub(pos);
+                backdrop.track(visitor.x,visitor.z);
+            }
             sync(false);
         },
         camera(c:T.Camera){
+            // 月台与下方大世界不同高。常规地形限位无法保护这里的低机位。
+            if(moon.phase==='visit'&&c.position.y<landing.y+.5){
+                c.position.y=landing.y+.5;
+                if(useGameStore.getState().cameraMode===CameraMode.Follow){
+                    focus.copy(visitor).add(pos);focus.y+=1;
+                    c.lookAt(focus);
+                }
+                c.updateMatrixWorld(true);
+            }
+            // 只在镜头与角色之间有船体时隐藏月亮船，保留原先的碰撞和返航热点。
+            if(boat&&moon.active){
+                boat.visible=true;
+                if(backdrop?.root.visible){
+                    if(moon.phase==='land')boat.visible=false;
+                    else{
+                        sight.origin.copy(c.position).sub(pos);
+                        sight.direction.copy(visitor).sub(sight.origin);
+                        sight.direction.y+=.48;
+                        const distance=sight.direction.lengthSq();
+                        sight.direction.normalize();
+                        boat.visible=!hull.containsPoint(sight.origin)&&
+                            (!sight.intersectBox(hull,hit)||sight.origin.distanceToSquared(hit)>distance);
+                    }
+                }
+            }
             if(!moon.locked||!passenger)return;
             if(ride.seated){
                 const a=moon.yaw+angle-.92;
@@ -170,7 +218,9 @@ export function mountMoonFlight(scene:T.Scene, renderer:Parameters<typeof loadMo
                 eye.set(Math.sin(a)*Math.cos(pitch),Math.sin(pitch),Math.cos(a)*Math.cos(pitch)).multiplyScalar(distance).add(focus);
             }else if(moon.phase==='land'||moon.phase==='leave'){
                 focus.copy(passenger.position);focus.y+=1;
-                eye.copy(passenger.position);eye.x+=moon.phase==='land'?0:-2;eye.y+=2.6;eye.z+=moon.phase==='land'?4.7:4;
+                if(moon.phase==='land')eye.set(arrivalView.x,arrivalView.y,arrivalView.z);
+                else eye.set(-2,2.6,4);
+                eye.add(passenger.position);
             }else return;
             c.position.copy(eye);c.lookAt(focus);c.updateMatrixWorld(true);
         },

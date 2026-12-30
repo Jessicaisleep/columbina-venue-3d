@@ -253,6 +253,7 @@ export function PostFX() {
         };
     }, [gl]);
 
+    const sanctuaryBlack = useMemo(() => new THREE.Color(0), []);
     const probe = useMemo(() => new THREE.Vector3(), []);
     const fwd = useMemo(() => new THREE.Vector3(), []);
 
@@ -278,7 +279,7 @@ export function PostFX() {
                不会从月亮拉出光柱。 */
             const elevDeg = Math.asin(Math.max(-1, Math.min(1, sd.y))) * (180 / Math.PI);
             const dayness = sstep(-2, 10, elevDeg);
-            raysWeight.value = front * nearFrame * dayness;
+            raysWeight.value = moon.sanctuary ? 0 : front * nearFrame * dayness;
             /* 调试口（跟 `window.__dsh` 一个路子）：光柱的中心/权重/z。
                z > 1 = 太阳在镜头背后。 */
             (window as any).__rays = { x: +sx.toFixed(4), y: +sy.toFixed(4), w: +raysWeight.value.toFixed(4), z: +probe.z.toFixed(3) };
@@ -291,6 +292,13 @@ export function PostFX() {
             return;
         }
         const mask=camera.layers.mask;
+        // backgroundNode 独立于相机图层。只在月台的本次绘制中跳过云图、星图和昼夜渐变。
+        const sanctuary=moon.sanctuary;
+        const sky=scene.backgroundNode, background=scene.background;
+        if(sanctuary){
+            scene.backgroundNode=null;
+            scene.background=sanctuaryBlack;
+        }
         if (dark===1) camera.layers.set(MOON_LAYER);
         try {
             if (pp) {
@@ -303,7 +311,13 @@ export function PostFX() {
                 if (dark === 0) runPrimeApproach(gl, scene, () => pp.pipeline.render(), ASYNC_NPC);
                 else pp.pipeline.render();
             } else gl.render(scene, camera);
-        } finally { camera.layers.mask=mask; }
+        } finally {
+            camera.layers.mask=mask;
+            if(sanctuary){
+                scene.backgroundNode=sky;
+                scene.background=background;
+            }
+        }
     }, 1);
 
     return null;
