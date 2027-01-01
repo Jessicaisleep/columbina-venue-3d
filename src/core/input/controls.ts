@@ -1,6 +1,6 @@
 import { InputSystem } from '@core';
 
-export type GameAction = 'MoveForward' | 'MoveBackward' | 'RotateLeft' | 'RotateRight' | 'Run' | 'Jump';
+export type GameAction = 'MoveForward' | 'MoveBackward' | 'RotateLeft' | 'RotateRight' | 'Run' | 'Walk' | 'Jump';
 
 /**
  * InputSystem + 一个「总闸」（用户 m00002，2026-10-17）。
@@ -79,5 +79,6 @@ export const keyBindings: Record<string, GameAction> = {
   KeyS: 'MoveBackward', ArrowDown: 'MoveBackward',
   KeyA: 'RotateLeft', ArrowLeft: 'RotateLeft',
   KeyD: 'RotateRight', ArrowRight: 'RotateRight',
+  KeyV: 'Walk', ShiftLeft: 'Run', ShiftRight: 'Run',
   Space: 'Jump',
 };

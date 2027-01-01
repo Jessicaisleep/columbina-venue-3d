@@ -89,7 +89,7 @@ export function Launch() {
                 </select></label>
             </div>
             <button className="enter" onClick={start} disabled={busy}>{busy ? opening || (tier==='auto'?'正在测试画质…':'正在打开会场…') : '进入会场  ·  START'}</button>
-            <p className="entry-keys">WASD 移动　F 互动　M 地图<br/>空格：地面跳起 · 空中再按展开/收起风之翼（不必按住）<br/>进入深水自动游泳<br/>霜月原站在会场草地外　·　站台按 F 叫车或登车</p>
+            <p className="entry-keys">WASD 跑步　按住 V 慢走　按住 Shift 冲刺<br/>F 互动　M 地图　进入深水自动游泳<br/>空格：地面跳起 · 空中再按展开/收起风之翼（不必按住）<br/>霜月原站在会场草地外　·　站台按 F 叫车或登车</p>
         </>}
         {!busy && <button className="no-gpu" onClick={()=>setPhoto(true)}>只看宴会合影</button>}
         {!busy && <p style={{fontSize:11,opacity:.7,margin:'8px 0 0'}}>月夜花海：白枝Siraeda　·　列车：miHoYo / paierer　·　轨道：Kenney</p>}

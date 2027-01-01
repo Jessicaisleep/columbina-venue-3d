@@ -1,3 +1,5 @@
 /public/** -text
 /src/assets/** -text
 /build/flightMesh.json -text
+/src/components/columbina/player-motion.bin -text
+/src/components/columbina/player-layers.bin -text

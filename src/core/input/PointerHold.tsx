@@ -75,7 +75,7 @@ export function PointerHold() {
         const blocked = new Set([
             'KeyF', 'KeyZ', 'KeyC', 'KeyW', 'KeyA', 'KeyS', 'KeyD',
             'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight',
-            'Space', 'ShiftLeft', 'ShiftRight', 'Enter',
+            'Space', 'KeyV', 'ShiftLeft', 'ShiftRight', 'Enter',
         ]);
         const onKeyDown = (e: KeyboardEvent) => {
             if (!blocked.has(e.code)) return;

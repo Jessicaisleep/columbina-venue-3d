@@ -55,6 +55,10 @@ import {
 } from '@yohawing/three-mmd-loader/physics';
 import { createMmdTslPipeline } from '@yohawing/three-mmd-loader/webgpu';
 import { attachMmdViewBounds, buildMmdBoneBounds } from './MmdViewBounds';
+import layerUrl from './player-layers.bin?url';
+import { attachSleeveSeams } from './sleeves';
+import { bindPlayerMotion, locomotionSpeed } from './playerMotion';
+import playerMotionUrl from './player-motion.bin?url';
 import { bindLocomotionPose } from './locomotionPose';
 import { bindCoachPose } from './coachPose';
 import { pavingHeight, type Trip } from '../../core/world/trip';
@@ -204,7 +208,7 @@ const PMX_URL = QSTR('pmx') ?? '/columbina/少女.pmx';
  * ⇒ 常速 ≈ **0.538 m/s**。
  */
 // 2026-10-11 回滚：路线A（原神 muscle → VMD）判定失败，用户 m08938「步态回滚。你做失败了」。
-// 默认回到 MiaoBox 那套。gs_*.vmd 三个文件先留在 public 里不删，要用加
+// 默认回到 MiaoBox 那套。gs_walk.vmd 留在 public 里不删，要用加
 // ?motion=/columbina/miao/gs_walk.vmd 仍然能切过去看。
 /* ════════════════════════════════════════════════════════════════════════════
  * ★★★ 坐姿模式（`?colsit=`，缺省 **0**）—— 摆拍/演示用；游戏流程里她**全程站着**
@@ -340,10 +344,8 @@ const MIAO = MIAO_TABLE[/(?:miao\/)(\d\d)_/.exec(MOTION_URL)?.[1] ?? ''] ?? null
  * humanoid muscle 通道（139 条）× 60 fps → 按 Unity 标准换算成骨骼局部旋转
  * → 映射到 PMX 标准骨 → 写 VMD。
  *
- * 三条（都是**原速原幅度**，没有做任何「飘化」处理）：
+ * 保留原速行走：
  *   gs_walk   `..._Columbina_Replace_Walk`      2.533 s / 3.228 m ⇒ 1.274 m/s
- *   gs_idle   `..._Columbina_ZeroGravity_Idle`  5.033 s / 原地
- *   gs_float  `..._ZeroGravity_NormalFLoop`    20.033 s / 前进（漂浮动）
  *
  * ⚠️ 用 `?motion=/columbina/miao/gs_walk.vmd` 切换。
  * ⚠️ 这套是**逐帧烘焙的局部旋转**，没有 `足ＩＫ` 轨道 ⇒ 必须 `{ ik: false }`。
@@ -351,8 +353,6 @@ const MIAO = MIAO_TABLE[/(?:miao\/)(\d\d)_/.exec(MOTION_URL)?.[1] ?? ''] ?? null
 const GS_TABLE: Record<string, { loop: number; stride: number; label: string }> = {
     // 实测（`_tools/anim2vmd.py` 打印的「根骨 Z 前后 行程」）
     'walk': { loop: 76 / 30, stride: 3.228, label: '原神·走路' },
-    'idle': { loop: 151 / 30, stride: 0, label: '原神·零重力待机' },
-    'float': { loop: 601 / 30, stride: 86.068, label: '原神·浮动循环' },
 };
 const GS = GS_TABLE[/\/gs_([a-z]+)\.vmd$/.exec(MOTION_URL)?.[1] ?? ''] ?? null;
 /**
@@ -734,10 +734,8 @@ const CYCLE_SEC = QNUM('cyclesec', LOOP_DUR)!;
  *    而 `PACE` 1.45 已经把常速抬到 2.256 m/s，够用了。 */
 const SPEED_GAIN = QNUM('wspd', 1.0)!;
 const WALK_SPEED = QNUM('walkspeed', (STRIDE / CYCLE_SEC) * PACE * SPEED_GAIN)!;
-/* 冲刺：2026-10-20 用户要求**整段停用**（「冲刺删了，连带冲刺功能一起停，按冲刺键不起作用，
- *  回头我重做冲刺动画再说」）。
- *  做法：`core/input/controls.ts` 不再把 Shift 映射成 `Run`；这里把跑步速度直接等于走路速度，
- *  即使有别的路径按到 `Run` 也只走走路速度 —— 不会出现「跑不如走」，也不会换动作。 */
+// V25 的速度和自定义 VMD 作为整套回退保留。V26 的三档共用现有位移、转向和碰撞。
+const RETARGET = LOCOMOTION_ON && QNUM('retarget',1) !== 0 && !QSTR('motion') && !QSTR('pmx') && !HOLD;
 const RUN_SPEED = QNUM('runspeed', WALK_SPEED)!;
 const GAIT_MAX = QNUM('gaitmax', 2.0)!;
 /**
@@ -2356,6 +2354,7 @@ interface Live {
     pipeline: any;
     model: any;
     disposeViewBounds: () => void;
+    playerMotion: ReturnType<typeof bindPlayerMotion> | null;
     applyLocomotionPose: ReturnType<typeof bindLocomotionPose>;
     applyCoachPose: ReturnType<typeof bindCoachPose>;
     applySlopePose: ReturnType<typeof bindSlopePose>;
@@ -2789,7 +2788,24 @@ const gaitWRef = useRef(0);
                             ? { runtime: { physics: 'stateful-spring' } }
                             : undefined,
                 );
-                const model = await loader.loadModel(PMX_URL, pipeline.createModelLoadOptions());
+                const useLayers=RETARGET && QNUM('layers',1)!==0;
+                const loadLayer=(url:string)=>fetch(url).then(r=>r.ok?r.arrayBuffer():null).catch(()=>null);
+                const [model, baked, layers] = await Promise.all([
+                    loader.loadModel(PMX_URL, pipeline.createModelLoadOptions()),
+                    RETARGET ? fetch(playerMotionUrl).then(r=>{
+                        if(!r.ok)throw Error(String(r.status));
+                        return r.arrayBuffer();
+                    }).catch(e=>{ console.warn('动作包不可用，沿用 V25', e); return null; }) : null,
+                    useLayers?loadLayer(layerUrl):null,
+                ]);
+                let playerMotion: Live['playerMotion'] = null;
+                if (baked) {
+                    try {
+                        playerMotion=bindPlayerMotion(model.mesh.skeleton.bones,baked,layers);
+                        attachSleeveSeams(model.mesh);
+                    }
+                    catch(e){ console.warn('动作骨架不匹配，沿用 V25',e); }
+                }
                 if (dead) { pipeline.dispose(); return; }
                 const meshes: THREE.Mesh[] = [];
                 model.root.traverse((o: any) => { if (o.isMesh) meshes.push(o); });
@@ -3420,7 +3436,7 @@ hairFloor: SEC_HAIR_FLOOR,
                     (x, z) => CHAR_POS[1] + terrain(x, z) + pavingHeight(x, z), CHAR_H);
                 const footLight = groupRef.current && LOCOMOTION_ON ? createFootLight(scene, model.mesh.skeleton.bones, CHAR_H,
                     (x, z) => CHAR_POS[1] + worldHeightCPU(x, z) + pavingHeight(x, z)) : null;
-                live.current = { pipeline, model, disposeViewBounds, applyLocomotionPose, applyCoachPose, applySlopePose, glider, footLight, ready: true, maxFrame: maxFrameRef.current, physics: PHYS_ACTIVE };
+                live.current = { pipeline, model, playerMotion, disposeViewBounds, applyLocomotionPose, applyCoachPose, applySlopePose, glider, footLight, ready: true, maxFrame: maxFrameRef.current, physics: PHYS_ACTIVE };
                 input.clearJump();
                 useGameStore.getState().setComponentReady('player', true);
                 // 诊断钩子：无头脚本用 --eval 读这几个数
@@ -3438,6 +3454,7 @@ hairFloor: SEC_HAIR_FLOOR,
                     info: () => gl.info?.render ?? null,
                     // 走路的无头验证用：`--pre` 里 dispatch keydown 后读这几个数
                     pos: () => groupRef.current?.position.toArray() ?? null,
+                    retarget: () => playerMotion ? {...playerMotion.status} : null,
                     locomotion: () => ({ ...motionRef.current, enabled: LOCOMOTION_ON,
                         held: input.isPressed('Jump'), locked: input.isLocked(), nav: navState.target?.questId ?? null }),
                     /** ★ task-20：把玩家瞬移到某点（**只给无头验收用**，不改任何玩法逻辑）。
@@ -4536,6 +4553,17 @@ hairFloorDeg: +(secRef.current.hairFloorDeg * 57.29578).toFixed(2),
         const motion = motionRef.current;
         const ride = g?.userData.riding as Trip | undefined;
         // 游泳时脱鞋：按材质名「鞋」切换可见性（泳姿期间隐藏，上岸恢复）。
+        const dancer = !ride && !frozen && PHASE0 === null ? l.playerMotion : null;
+        if (!dancer) l.playerMotion?.reset();
+        const landControls = dancer && motion.mode !== 'swim' && motion.mode !== 'glide';
+        if (landControls) {
+            const radius=Math.hypot(input.getAxis('horizontal'),input.getAxis('vertical'));
+            const rate=locomotionSpeed(radius,input.isPressed('Walk'),input.isPressed('Run'))*SPEED_GAIN;
+            phys.current.walkSpeed=phys.current.runSpeed=rate;
+        } else {
+            phys.current.walkSpeed=WALK_SPEED;
+            phys.current.runSpeed=RUN_SPEED;
+        }
         const swimmingNow = motion.swimWeight > 0.02;
         for (const m of shoeMats.current) {
             if (!!m.visible === swimmingNow) m.visible = !swimmingNow;
@@ -4651,7 +4679,7 @@ hairFloorDeg: +(secRef.current.hairFloorDeg * 57.29578).toFixed(2),
             //   修法：**直接问输入系统「现在还有方向键按着吗」**，不再看速度；
             //   松开的那一帧就接管，顺带去掉 0.54 s 的滑行。
             //   `TouchJoystick.tsx:79-87` 写的也是同一套 `setButton`，所以摇杆一样管用。
-            if (jump || !motion.canInteract) {
+            if (dancer || jump || !motion.canInteract) {
                 // 游泳和空中沿用相机相对的方向与转身，不排队补走陆地的最后半步。
                 landRef.current = landSpeed.current = prevSpeed.current = 0;
                 if (motion.mode === 'glide' && !keyDown) {
@@ -4949,7 +4977,8 @@ hairFloorDeg: +(secRef.current.hairFloorDeg * 57.29578).toFixed(2),
             const groundY = visiting ? landing.y : CHAR_POS[1] + Math.max(deckY, worldHeightCPU(g.position.x, g.position.z) + pavingHeight(g.position.x, g.position.z));
             let walkY = groundY + _sinkY.current;
             const slopeFinish = slopeRef.current && SETTLE_ON && (landRef.current > 0 || (landDone.current && settleT.current < 1));
-            if ((moving > 0.05 || slopeFinish) && STRIDE > 1e-6) {
+            // 动作包已含髋部起伏，不叠加 G5 的悬浮量。
+            if (!dancer && (moving > 0.05 || slopeFinish) && STRIDE > 1e-6) {
                 const wp = ((dist.current / STRIDE) % 1 + 1) % 1;
                 /* ★★★ 第二十二轮：起伏改成**每步一个抛物线**（一个循环 = 两个）。
                  *
@@ -4974,7 +5003,7 @@ hairFloorDeg: +(secRef.current.hairFloorDeg * 57.29578).toFixed(2),
                 // key-up. During the first step the inverse blend eases it in.
                 const standing = slopeFinish && landDone.current && moving <= .05 ? settleT.current : slopeStand.current;
                 walkY += (FLOAT_Y + bob) * (1 - standing * standing * (3 - 2 * standing));
-            } else {
+            } else if (!dancer) {
                 walkY += Math.sin(e * 0.5) * BOB_AMP;
             }
             if (Number.isFinite(deckY)) walkY = Math.max(groundY, walkY);
@@ -5096,7 +5125,7 @@ hairFloorDeg: +(secRef.current.hairFloorDeg * 57.29578).toFixed(2),
                 : landDone.current ? 0
                 : IDLE_CREEP * WALK_SPEED;       // 站着：老线那 0.06× 的原地浮步
             dist.current += eff * d;
-            // ★ 无根位移的动作（`gs_idle`：原神 ZeroGravity_Idle，STRIDE = 0）
+            // ★ 无根位移的动作（STRIDE = 0）
             //   不能走「按走过的距离推进播放头」这条路 —— 那会除以 0 得到
             //   Infinity / NaN，加载器直接抛 `RangeError: MmdAnimRuntime
             //   seconds must be finite`（每帧一次，画面全黑）。
@@ -5265,6 +5294,10 @@ hairFloorDeg: +(secRef.current.hairFloorDeg * 57.29578).toFixed(2),
         // 运动学目标才有意义），**在 `prepareRender` 之前**（写完骨姿就交出去渲染）。
         // ⚠️ 用户 m08676 任务3(2) 之后这里加了 `!l.physics`：真物理的解算结果就写在
         //    这批骨上，再跑一遍一阶滞后等于把它**原样覆盖掉**（物理白算）。
+        const authored = dancer?.update(motion,d,!!ride,keyDown || !!navState.target || autoRef.current>0) ?? false;
+        if (authored && secRef.current && moving>.05 && motion.canInteract) {
+            secRef.current.stepPhase = (dancer!.status.phase + .445) % 1;
+        }
         const specialPose = motion.airWeight > 0 || motion.swimWeight > 0 || motion.landingTime >= 0;
         if (!l.physics && !secFrozen.current && !specialPose) updateSecondary(secRef.current, d, vel.current.x, vel.current.z, rideDrive);
 
@@ -5288,8 +5321,9 @@ hairFloorDeg: +(secRef.current.hairFloorDeg * 57.29578).toFixed(2),
         // inject one frame of standing before that step or change its X/Z travel.
         const atRest = moving <= .05 && (landDone.current || IDLE_STAND_ON) && !(mountain && landRef.current > 0);
         if (!mountain) slopeStand.current = 0;
+        else if (authored && atRest) slopeStand.current = Math.min(1,slopeStand.current+d/.2);
         else if (!atRest) slopeStand.current = Math.max(0, slopeStand.current - d / .20);
-        if (l && g && SETTLE_ON && !HOLD && (atRest || slopeStand.current > 0)) {
+        if (!authored && l && g && SETTLE_ON && !HOLD && (atRest || slopeStand.current > 0)) {
             if (!standRef.current) {
                 const bs = (l.model.mesh as any)?.skeleton?.bones as THREE.Bone[] | undefined;
                 const skel = ((l.model.mesh as any)?.skeleton ?? null) as THREE.Skeleton | null;
@@ -5516,19 +5550,25 @@ hairFloorDeg: +(secRef.current.hairFloorDeg * 57.29578).toFixed(2),
         // 站定合成和可选腿姿重写之后再混入游姿/滑翔，避免原地踩水被站姿冲回。
         // 只在混合期间延后次级物理，让布料、头发读到最终父骨；常规步态维持原顺序。
         if (specialPose) {
-            l.applyLocomotionPose(motion);
+            if (!authored || motion.swimWeight>0 || (motion.glideTime>0 && !motion.contact)) l.applyLocomotionPose(motion);
             if (!l.physics && !secFrozen.current) updateSecondary(secRef.current, d, vel.current.x, vel.current.z, rideDrive);
         }
         if (ride?.seated) {
             ride.hipHeight = .806 * CHAR_H / 1.62;
             l.applyCoachPose();
         }
-        // Uphill and downhill use the original G5 playhead, including footfall light timing.
+        if (authored && !l.physics && !secFrozen.current) {
+            const weight=1-Math.max(motion.swimWeight,motion.glideWeight);
+            dancer!.sleeves(weight);
+            if (dancer!.layers) dancer!.layers.apply(weight,d);
+            else if (!specialPose) dancer!.settleHair(d);
+        }
+        const footPhase = authored ? (dancer!.status.phase + .445) % 1 : t / LOOP_DUR;
         const slope = slopeRef.current = g && mountain
-            ? l.applySlopePose(g, t / LOOP_DUR, moving, d, slopeStand.current) : null;
+            ? l.applySlopePose(g, footPhase, moving, d, slopeStand.current) : null;
         if (slope && g) motion.y = g.position.y;
         l.glider?.update(motion, frozen ? 0 : d, held);
-        l.footLight?.update(motion, frozen ? 0 : d, t / LOOP_DUR, moving, !!ride || !g?.visible);
+        l.footLight?.update(motion, frozen ? 0 : d, footPhase, moving, !!ride || !g?.visible);
         // 只做准备：光照 uniform 同步 + 稀疏 morph compute。
         // 真正的渲染交给 Effects 里的 PostProcessing。
         l.pipeline.prepareRender(scene);
